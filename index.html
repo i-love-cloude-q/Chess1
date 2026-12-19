@@ -210,6 +210,56 @@ html[data-theme=amoled] .sheet{background:#0d0f17}
 .bub::before{content:'';position:absolute;left:12px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#fff}
 html[data-board=mono]{--lt:#f2f2f2;--dk:#2b2b30}
 .coachend{display:flex;gap:12px;align-items:center;padding:12px;text-align:left}.coachend .avatar{width:64px;height:64px}
+/* desktop monitors: bigger UI, not a stretched phone */
+@media(min-width:1000px) and (min-height:640px){html:not(.tv){font-size:19px}.wrap{max-width:860px}.res{width:46px;height:46px}.avatar{flex:none}}
+@media(min-width:1600px) and (min-height:900px){html:not(.tv){font-size:23px}.wrap{max-width:1000px}.res{width:52px;height:52px}}
+.bann{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}.bann.under{z-index:1}
+/* ===== Chess.com-like white & green theme ===== */
+html[data-theme=cc]{--ac:#81b64c;--ac2:#5d9948;--bg0:#f3f3ee;--bg1:#ffffff;--tx:#2b2a27;--tx2:#6f6e68;--gl1:#fff;--gl2:#fff;--glb:#e1e1d8;--sh:rgba(0,0,0,.16);--ok:#5d9948;--bad:#d9534f;--warn:#e8a33d;--r:14px;--lt:#ebecd0;--dk:#779556}
+html[data-theme=cc] #bg{background:#f3f3ee}
+html[data-theme=cc] .glass,html[data-theme=cc] .btn{background:#fff;border:1px solid #e1e1d8;box-shadow:0 1px 2px rgba(0,0,0,.06);color:var(--tx)}
+html[data-theme=cc] .glass::before{display:none!important}
+html[data-theme=cc] .btn{box-shadow:0 3px 0 #d9d9cf;font-weight:700}
+html[data-theme=cc] .btn.pri{background:#81b64c!important;border:0;color:#fff;box-shadow:0 4px 0 #5d9948;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+html[data-theme=cc] .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9d9cf}
+html[data-theme=cc] .btn.pri:active{box-shadow:0 2px 0 #5d9948}
+html[data-theme=cc] h1.ttl{color:#2b2a27}
+html[data-theme=cc] h2.sec{color:#81b64c}
+html[data-theme=cc] .card .ico,html[data-theme=cc] .row svg.ico{color:#81b64c}
+html[data-theme=cc] #nav{left:0;right:0;bottom:0;transform:none;min-width:0;width:100%;border-radius:0;border:0;border-top:1px solid #e1e1d8;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:6px 10px calc(env(safe-area-inset-bottom,0px) + 6px);gap:0}
+html[data-theme=cc] #nav .lens{display:none}
+html[data-theme=cc] #nav button{border-radius:10px;color:#8c8b85;padding:6px 8px}
+html[data-theme=cc] #nav button.on{color:#5d9948;background:#eef5e4}
+html[data-theme=cc] .pill{background:#ecece4;color:#4a4943;border:0;box-shadow:none}
+html[data-theme=cc] .pill.on{background:#81b64c;color:#fff;box-shadow:0 2px 0 #5d9948}
+html[data-theme=cc] .toggle{background:#cfcfc6}html[data-theme=cc] .toggle.on{background:#81b64c}
+html[data-theme=cc] .sheet{background:#fff;border:0;border-top:1px solid #e1e1d8;color:var(--tx)}
+html[data-theme=cc] .ov{background:rgba(0,0,0,.42)}
+html[data-theme=cc] .botcard,html[data-theme=cc] .row{border-color:#ecece4}
+html[data-theme=cc] .botcard.on{background:#eef5e4;outline:2px solid #81b64c}
+html[data-theme=cc] .row:active,html[data-theme=cc] .row:focus-visible{background:#f3f7ec}
+html[data-theme=cc] .rate b{color:#2b2a27}
+html[data-theme=cc] .pl.glass{background:#fff}
+html[data-theme=cc] .clock{background:#2b2a27;color:#fff}
+html[data-theme=cc] .clock.act{background:#81b64c;color:#fff}
+html[data-theme=cc] .gt,html[data-theme=cc] .gt *{color:var(--tx)}
+html[data-theme=cc] .iconbtn{background:#fff;border:1px solid #e1e1d8;color:#4a4943;box-shadow:0 2px 0 #d9d9cf}
+html[data-theme=cc] .pg,html[data-theme=cc] #review{background:#f3f3ee}
+html[data-theme=cc] #game{background:#f3f3ee}
+html[data-theme=cc] .splash{background:#81b64c}
+html[data-theme=cc] .inp{background:#fff;border:1px solid #cfcfc6;color:var(--tx)}
+html[data-theme=cc] .mut{color:#6f6e68}
+html[data-theme=cc] .board{box-shadow:0 2px 0 rgba(0,0,0,.12);border-radius:6px}
+html[data-theme=cc] .bub{border:1px solid #e1e1d8}
+html[data-theme=cc] .toast{background:#2b2a27;color:#fff}
+html[data-theme=cc] #nav{max-width:none;margin:0}
+html[data-theme=cc] .splash h1{color:#fff}html[data-theme=cc] .splash p{color:rgba(255,255,255,.85)}
+html[data-theme=cc] .splash .bar{background:rgba(255,255,255,.35)}html[data-theme=cc] .splash .bar i{background:#fff}
+
+.flag{display:inline-block;vertical-align:middle;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}.flag svg{width:100%;height:100%;display:block}
+.tbadge[data-tip]{cursor:help}
+#tip{position:fixed;z-index:300;pointer-events:none;background:#2b2a27;color:#fff;padding:7px 11px;border-radius:9px;font-size:.82rem;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#tip::before{content:'';position:absolute;top:-5px;left:var(--ax,20px);margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#2b2a27}
 </style>
 </head>
 <body>
@@ -1516,6 +1566,52 @@ const OPENINGS = [
 const PUZZLES=[{"fen":"B2k1b1r/p3p1pp/5p2/1p2p3/2q2n1P/1Q6/PPPB1PP1/RN2K1R1 b - - 1 19","theme":"m1","sol":"c4e2","diff":1},{"fen":"5bn1/4rk2/b4pp1/7p/4Pq2/5PPP/1P1P4/2BQ2KR b - - 0 38","theme":"m1","sol":"f4g3","diff":1},{"fen":"2b1kb1r/rp6/n1p1pp2/p6p/1PpPPqnN/2N4P/P3KPP1/R2Q1B1R b k b3 0 18","theme":"m1","sol":"f4f2","diff":1},{"fen":"r4Nnr/1pp2p2/p2k3p/3b4/N7/1PQ5/P1PP1PPP/R3R1K1 w - - 2 23","theme":"m1","sol":"c3c5","diff":1},{"fen":"1r3b2/4r3/8/1p6/3NP2k/p4QpP/2P1RP2/R2K4 w - - 2 37","theme":"m1","sol":"f3g4","diff":1},{"fen":"r1b4r/1p4bp/1p4k1/pq3pB1/4pP1P/2R3PR/P7/K5N1 b - - 6 41","theme":"m1","sol":"g7c3","diff":1},{"fen":"r1bqk2r/ppppbp1p/2n4p/4N2Q/3PP3/8/PPP2PPP/RN2KB1R w KQq - 1 9","theme":"m1","sol":"h5f7","diff":1},{"fen":"r2k1b1r/pp3Q1p/8/1Pp1N3/8/6PP/1P2PP2/R1B1K2R w - - 3 33","theme":"m1","sol":"f7d7","diff":1},{"fen":"1r4rb/3R3p/p4kp1/Pp2pP2/1B2PPQP/8/1P2K1N1/7R w - - 5 40","theme":"m1","sol":"g4g5","diff":1},{"fen":"5k2/rp2pp2/q7/p1pn4/P3bp2/1K2B3/RP3QBP/7R b - - 2 40","theme":"m1","sol":"a6d3","diff":1},{"fen":"r3k3/pb2bN2/4Q3/p3p3/PP2N2P/2pP2RP/2P5/R1BK4 w - - 4 30","theme":"m1","sol":"g3g8","diff":1},{"fen":"r2r3k/1pqbN1pp/4pP2/p1n5/7P/2P5/PBQN1PP1/RB4KR w - - 3 24","theme":"m1","sol":"c2h7","diff":1},{"fen":"3k1br1/2p1pppp/p7/P1p1p3/2b4P/3q4/6PR/4K1B1 b - - 7 35","theme":"m1","sol":"d3e2","diff":1},{"fen":"1qb4n/rpk1n2r/6p1/p1P2p1p/5N2/4B1P1/PP1Q1KBP/RR6 w - - 4 27","theme":"m1","sol":"d2d6","diff":1},{"fen":"2k5/7p/R4R2/6p1/1pPp4/6P1/6B1/3K4 w - - 1 40","theme":"m2","sol":"f6f7","diff":2},{"fen":"2k5/8/1R3R1p/8/1pP3p1/3pK1P1/6B1/8 w - - 0 43","theme":"m2","sol":"b6b7","diff":2},{"fen":"2k5/8/1R5R/8/2P3p1/1p1pK1P1/6B1/8 w - - 0 44","theme":"m2","sol":"b6b7","diff":2},{"fen":"6k1/2p2p2/R5pp/2p5/8/PP4PK/5r2/q7 b - - 1 33","theme":"m2","sol":"a1h1","diff":2},{"fen":"r1b1k2r/ppp2ppp/2n5/3pP3/N3n2q/7P/PPPPK1P1/R1BQ1B1R b kq - 1 9","theme":"m2","sol":"h4f2","diff":2},{"fen":"r1b3kr/1p5p/pp6/5pB1/1b1PpP2/q5P1/P1K4P/2R3NR b - - 3 32","theme":"m2","sol":"a3a2","diff":2},{"fen":"N1bk1r2/pp1p2p1/n5q1/3BQ3/2p5/P6P/1P5K/6NR b - - 13 37","theme":"m2","sol":"f8f2","diff":2},{"fen":"r3kb2/pb3N2/5Q2/p3p3/PP2N2P/2pP2RP/2P5/R1BK4 w - - 2 29","theme":"m2","sol":"f6e6","diff":2},{"fen":"2b1r3/r2p3k/1p3Qn1/p1p1P1Bp/2P5/2P1KP1N/P5PP/R4BR1 w - - 3 29","theme":"m2","sol":"f6f7","diff":2},{"fen":"r1bqk3/1p1pr3/1bp3Nn/4Q3/pPB1P2P/R6P/PKP2PR1/8 w - - 3 42","theme":"m2","sol":"e5h8","diff":2},{"fen":"b3r1k1/2p2p1r/1p2pb2/4P1p1/R3P2p/Pp2N3/1q6/3KR3 b - - 0 44","theme":"m2","sol":"e8d8","diff":2},{"fen":"rn1q1br1/pp1b1pp1/1N1p1k2/2pQ3p/4P3/P6N/1P3PPP/R1B1KB1R w KQ - 11 14","theme":"m2","sol":"d5g5","diff":2},{"fen":"r2qkb1r/2pp2p1/b1p2p2/p2nP2p/5P2/6P1/PPPN2KP/R1BQ1B1R b kq - 5 13","theme":"fork","sol":"d5e3","diff":1},{"fen":"r1b2qnr/1pp2p2/p3k1pp/3nN3/N1B5/1P6/P1PP1PPP/R2QR1K1 w - - 0 17","theme":"fork","sol":"e5g6","diff":1},{"fen":"5k2/rp2pp2/1nq5/p1p2b2/P1p1Pp2/4B3/RPK2QBP/7R b - - 1 37","theme":"fork","sol":"f5e4","diff":1},{"fen":"r1bq2kr/1ppp1p2/4p1p1/p1PP3p/2n1PbnP/P1N4B/1P3P2/RQ3KNR b - - 2 17","theme":"fork","sol":"c4d2","diff":1},{"fen":"r1bqkb1r/5pp1/2np1n2/1B2p2p/4P3/1N3P2/PPPB2PP/R2QK2R w KQkq - 1 13","theme":"fork","sol":"b5c6","diff":1},{"fen":"r1bqk1nr/pppp1ppp/5b2/4n3/P1P1P3/1B6/3P1PPP/RNBQK2R b KQkq c3 0 8","theme":"fork","sol":"e5d3","diff":1},{"fen":"rnb2rk1/2pp2pp/4pq2/pp1n1p2/1b1P3N/2N1P1P1/PPPB1PBP/R3QRK1 w - - 6 11","theme":"fork","sol":"c3d5","diff":1},{"fen":"rnb1k2r/1q3p2/p1p1pPpp/1pb1P2n/7P/P4N2/1PP1Q1P1/RNBBK2R b KQ h3 0 23","theme":"fork","sol":"h5g3","diff":1},{"fen":"rnb1k2r/5p2/pqp1pPpp/1pb1P2n/2P4P/P4N2/1P2Q1P1/RNBBK2R b KQ c3 0 24","theme":"fork","sol":"h5g3","diff":1},{"fen":"rnb2k1r/5p2/Pqp1pPpp/4P3/5n1P/P4N2/1P3QP1/RNBBK2R b KQ - 0 28","theme":"fork","sol":"f4d3","diff":1},{"fen":"2r1kr2/1pnq1p1p/4p1p1/1p6/1P4N1/P4PP1/2PQ3P/2R4K w - - 2 40","theme":"fork","sol":"g4f6","diff":1},{"fen":"rn2kb1r/1p1bpppp/2p5/p5qn/3P1N2/2NB1P2/PPPBK2P/R2Q3R b kq - 5 12","theme":"fork","sol":"h5f4","diff":1},{"fen":"r1bq1k1r/ppppnpp1/5n1p/6N1/1bBPP3/1P6/P2N1PPP/R1BQK2R w KQ - 0 10","theme":"fork","sol":"g5f7","diff":1},{"fen":"3q1rk1/rpp1ppbp/4b1p1/3pP3/pn1PnP2/2N1BN1P/PPP1Q1P1/1R2KB1R b - - 6 14","theme":"fork","sol":"e4g3","diff":1},{"fen":"rn1qk2r/Q2p1ppp/3bpn2/2p5/2P1b3/5NP1/PP2PPBP/RNB1K1R1 b Qkq - 0 9","theme":"pin","sol":"a8a7","diff":1},{"fen":"r1b1kbnr/2ppqpp1/p1p4p/4N3/4P3/P6P/1PPP1PPR/RNBQK3 b Qkq - 1 9","theme":"pin","sol":"e7e5","diff":1},{"fen":"6r1/p1pp2p1/2P1k2p/4pp2/6QP/6PR/P3KP2/3r4 w - - 0 37","theme":"pin","sol":"g4g6","diff":1},{"fen":"1rb1k1nr/pppp1ppp/5b2/7q/P1P1P3/2NP3P/2B2PP1/R1nQ1K1R w k - 1 14","theme":"pin","sol":"d1h5","diff":1},{"fen":"rnb1kbr1/5pp1/p2p4/qp1npN1p/4P3/2N1B1P1/PPPQ1P1P/R2BKR2 w Qq - 2 13","theme":"pin","sol":"d2d5","diff":1},{"fen":"rnk2br1/5pp1/p7/qp1np2p/4P3/2N1B1P1/PPPQ1P1P/R2BKR2 w Q - 0 15","theme":"pin","sol":"d2d5","diff":1},{"fen":"rnQqkb1r/5p1p/pp1ppp2/8/P2P3B/5b2/RP3PPP/1N2KB1R w Kkq - 2 18","theme":"pin","sol":"c8d8","diff":1},{"fen":"r1b1Rr2/pk6/7p/BBpn4/P5p1/6R1/1b1N1P1P/3K4 w - - 8 28","theme":"pin","sol":"e8f8","diff":1},{"fen":"rn2nrk1/ppp2p2/6pp/P2P1b2/4P3/3K4/1PQ2qPP/R4BNR b - e3 0 20","theme":"pin","sol":"f5e4","diff":1},{"fen":"rn2nrk1/pppb1p2/6pp/P2P4/4P3/3K4/1PQ2qPP/R4BNR w - - 1 21","theme":"pin","sol":"c2f2","diff":1},{"fen":"1n2kr2/2qp1Npp/4pn2/r1p5/2P2B2/PP4P1/4P1B1/1R1K1R2 w - - 3 19","theme":"best","sol":"f4c7","diff":1},{"fen":"8/4k2p/R3rn2/6p1/1pPp4/6P1/6B1/3KR3 w - - 14 38","theme":"best","sol":"e1e6","diff":1},{"fen":"r2q1rk1/1pp2ppp/p2p4/3Pp3/B3R1b1/1PP3P1/P2b1PK1/1RB1Q3 b - - 0 18","theme":"best","sol":"d2e1","diff":1},{"fen":"5bn1/4rk2/n4pp1/1b5p/4Pq2/5P1P/1P1P2P1/R1BQ2KR w - - 2 37","theme":"best","sol":"d1b3","diff":1},{"fen":"5bn1/4rk2/R4pp1/1b5p/4Pq2/5P1P/1P1P2P1/2BQ2KR b - - 0 37","theme":"best","sol":"b5a6","diff":1},{"fen":"r1bqk2r/ppp1bppp/2n5/3pP3/N3n3/5N1P/PPPP2P1/R1BQKB1R b KQkq - 2 7","theme":"best","sol":"e7h4","diff":1},{"fen":"rn2kb1r/2q2p1p/p1bPp1p1/8/1P2PP1P/2P1nNP1/1P2NK2/R1B2BR1 w kq - 0 20","theme":"best","sol":"d6c7","diff":1},{"fen":"r2B1rk1/2p2pbp/p1np2p1/4N3/2PP2b1/2N5/PP2BnPP/R4RK1 w - - 0 15","theme":"best","sol":"e5c6","diff":1},{"fen":"rr6/5R2/p1pp2k1/8/1P1P2bp/P7/6PP/1R4K1 b - - 1 32","theme":"best","sol":"g6f7","diff":1},{"fen":"1r2qkrb/2pn1p2/1p2p1p1/p6p/P1pPnP1P/2N1P2N/1P1B2P1/R2KQ1R1 w - - 0 23","theme":"best","sol":"c3e4","diff":1},{"fen":"r2qkb1r/2pp2p1/b1p2p2/p3P2p/5P2/4n1P1/PPPN1K1P/R1BQ1B1R b kq - 7 14","theme":"best","sol":"e3d1","diff":1},{"fen":"2r1r3/2pk2pp/5p2/p2p1b2/1Q6/5N1P/1P4P1/2R1R2K b - - 0 40","theme":"best","sol":"a5b4","diff":1},{"fen":"r1b1qbnr/1ppp1pp1/p3kn1p/4p3/N3P3/BP1B1N2/P1PP1PPP/R2QR1K1 w - - 4 13","theme":"best","sol":"d3c4","diff":1},{"fen":"r1b1qbnr/1pp2pp1/p3k2p/3np3/N1B5/BP3N2/P1PP1PPP/R2QR1K1 w - - 0 15","theme":"best","sol":"e1e5","diff":1},{"fen":"1rb2rk1/pp1nbpp1/3p1n2/1Np4p/1q1pP3/3B1N2/P1PB1PPP/R2QRK2 w - - 0 15","theme":"best","sol":"d2b4","diff":1},{"fen":"1r2rbk1/1p1n1p2/8/6p1/3NPQ1p/p6P/2P1RPP1/R2K4 w - g6 0 30","theme":"best","sol":"f4g5","diff":1},{"fen":"3rr1k1/p5pp/8/5p2/5Q1b/5P2/PP1N1q1P/2RK3R b - - 3 23","theme":"brill","sol":"e8e4","diff":2},{"fen":"2rrq2k/1p4pp/p7/2p1np2/Q5b1/PPP1B1P1/R1P3BP/4K2R b K - 1 22","theme":"brill","sol":"e5d3","diff":2},{"fen":"r2qkb1r/pp3ppp/2p1p3/5b2/P1BPn3/R1N2N2/1PQ2PPP/2B1K2R b Kkq - 0 11","theme":"brill","sol":"e4g3","diff":2}];
 
 
+/* ===== country flags (inline SVG: emoji flags don't render on Windows/Xbox) ===== */
+const COUNTRIES = { RU: 'Россия', UA: 'Украина', BY: 'Беларусь', KZ: 'Казахстан', GE: 'Грузия', PL: 'Польша', FR: 'Франция', DE: 'Германия', ES: 'Испания', AM: 'Армения', NL: 'Нидерланды', SE: 'Швеция', HU: 'Венгрия', LV: 'Латвия', US: 'США', AZ: 'Азербайджан', NO: 'Норвегия' };
+const BOT_COUNTRY = { n0: 'RU', n1: 'UA', n2: 'KZ', n3: 'BY', n4: 'GE', l0: 'RU', l1: 'PL', l2: 'UA', l3: 'BY', l4: 'KZ', z0: 'RU', z1: 'ES', z2: 'AM', z3: 'UA', z4: 'DE', p0: 'RU', p1: 'NL', p2: 'BY', p3: 'PL', p4: 'SE', m0: 'RU', m1: 'UA', m2: 'HU', m3: 'KZ', m4: 'RU', g0: 'LV', g1: 'RU', g2: 'US', g3: 'AZ', g4: 'NO' };
+function hs(c, ...cs) { return cs.map((x, i) => `<rect y="${i * 16 / cs.length}" width="24" height="${16 / cs.length + .1}" fill="${c[i]}"/>`).join(''); }
+function vs(c) { return c.map((x, i) => `<rect x="${i * 8}" width="8.1" height="16" fill="${x}"/>`).join(''); }
+const FLAG_SVG = {
+  RU: () => hs(['#fff', '#0039a6', '#d52b1e'], 1, 2, 3),
+  UA: () => hs(['#0057b7', '#ffd700'], 1, 2),
+  BY: () => '<rect width="24" height="10.7" fill="#cf101a"/><rect y="10.6" width="24" height="5.4" fill="#007c30"/><rect width="3" height="16" fill="#fff"/><path d="M0 2h3M0 6h3M0 10h3M0 14h3" stroke="#cf101a" stroke-width="1.4"/>',
+  KZ: () => '<rect width="24" height="16" fill="#00afca"/><circle cx="12" cy="7" r="3.2" fill="#fec50c"/><path d="M5 13.3h14" stroke="#fec50c" stroke-width="1"/>',
+  GE: () => '<rect width="24" height="16" fill="#fff"/><path d="M12 0v16M0 8h24" stroke="#f00" stroke-width="3"/>',
+  PL: () => hs(['#fff', '#dc143c'], 1, 2),
+  FR: () => vs(['#0055a4', '#fff', '#ef4135']),
+  DE: () => hs(['#000', '#dd0000', '#ffce00'], 1, 2, 3),
+  ES: () => '<rect width="24" height="16" fill="#aa151b"/><rect y="4" width="24" height="8" fill="#f1bf00"/>',
+  AM: () => hs(['#d90012', '#0033a0', '#f2a800'], 1, 2, 3),
+  NL: () => hs(['#ae1c28', '#fff', '#21468b'], 1, 2, 3),
+  SE: () => '<rect width="24" height="16" fill="#006aa7"/><path d="M8 0v16M0 8h24" stroke="#fecc00" stroke-width="3"/>',
+  HU: () => hs(['#ce2939', '#fff', '#477050'], 1, 2, 3),
+  LV: () => '<rect width="24" height="16" fill="#9e3039"/><rect y="6.4" width="24" height="3.2" fill="#fff"/>',
+  US: () => '<rect width="24" height="16" fill="#fff"/>' + [0, 1, 2, 3, 4, 5, 6].map(i => `<rect y="${i * 2.28}" width="24" height="1.15" fill="#b22234"/>`).join('') + '<rect width="10.5" height="8.6" fill="#3c3b6e"/>',
+  AZ: () => hs(['#00b5e2', '#ef3340', '#509e2f'], 1, 2, 3) + '<circle cx="11" cy="8" r="2.6" fill="#fff"/><circle cx="11.8" cy="8" r="2.1" fill="#ef3340"/><circle cx="14.2" cy="8" r=".8" fill="#fff"/>',
+  NO: () => '<rect width="24" height="16" fill="#ba0c2f"/><path d="M8 0v16M0 8h24" stroke="#fff" stroke-width="4"/><path d="M8 0v16M0 8h24" stroke="#00205b" stroke-width="2"/>',
+};
+function flag(code, w) {
+  const f = FLAG_SVG[code]; if (!f) return null; w = w || 20;
+  return h('span', { class: 'flag', 'data-tip': COUNTRIES[code], style: { width: w + 'px', height: Math.round(w * 2 / 3) + 'px' }, html: `<svg viewBox="0 0 24 16" preserveAspectRatio="none">${f()}</svg>` });
+}
+// floating tooltip (mouse hover only, never clipped by overflow:hidden parents)
+(function () {
+  let tip = null;
+  function hide() { if (tip) { tip.remove(); tip = null; } }
+  document.addEventListener('mouseover', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]'); if (!t) return hide();
+    hide(); const txt = t.getAttribute('data-tip'); if (!txt) return;
+    tip = h('div', { id: 'tip' }, txt); document.body.append(tip);
+    const r = t.getBoundingClientRect(), tw = tip.offsetWidth;
+    let x = r.left + r.width / 2 - tw / 2; x = Math.max(6, Math.min(innerWidth - tw - 6, x));
+    tip.style.left = x + 'px'; tip.style.top = (r.bottom + 8) + 'px';
+    tip.style.setProperty('--ax', (r.left + r.width / 2 - x) + 'px');
+  });
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest('[data-tip]'))) hide(); });
+  document.addEventListener('pointerdown', hide, true);
+  document.addEventListener('scroll', hide, true);
+})();
+
 /* ===== bot faces: procedural cartoon SVG ===== */
 const FACE_CACHE = {};
 // spec: skin, hair(color), style: short|side|long|bun|ponytail|curly|bald|crop|wave|cap, beard: none|stub|full|mus|goat, glasses, f(female), mood: smile|smirk|calm|grin|stern, brows: thin|thick, hat, tie
@@ -1738,7 +1834,7 @@ const DEF = () => ({
   peak: { rapid: 800, blitz: 800, bullet: 800 },
   stats: { w: 0, l: 0, d: 0 },
   games: [], openings: {}, puzzles: {}, promos: [],
-  settings: { theme: 'dark', board: 'green', accent: 'blue', sound: true, vibrate: true, legal: true, coords: true, autoq: false, anim: true, tv: 'auto', lite: false, flipPvp: false },
+  settings: { theme: 'cc', board: 'green', accent: 'blue', sound: true, vibrate: true, legal: true, coords: true, autoq: false, anim: true, tv: 'auto', lite: false, flipPvp: false },
 });
 let S = DEF();
 try { const raw = localStorage.getItem(SKEY); if (raw) { const o = JSON.parse(raw); S = Object.assign(DEF(), o); S.settings = Object.assign(DEF().settings, o.settings || {}); } } catch (e) { }
@@ -1860,7 +1956,7 @@ const TIERS = [
 ];
 const RANKS = { n2: 'y3', n3: 'y3', n4: 'y2', l0: 'y2', l1: 'y1', l3: 'a3', l4: 'a3', z0: 'a2', z1: 'a2', z2: 'a1', z3: 'y1', z4: 'a1', p0: 'a1', p1: 'kms', p2: 'kms', p3: 'kms', p4: 'kms', m0: 'fm', m1: 'fm', m2: 'im', m3: 'im', m4: 'gm' };
 const BOTS = [];
-TIERS.forEach(t => t.bots.forEach((b, i) => BOTS.push({ id: t.id + i, tier: t.id, tierName: t.name, name: b[0], elo: b[1], title: b[2] || RANKS[t.id + i] || '', hue: t.hue + i * 9, legend: t.id === 'g' })));
+TIERS.forEach(t => t.bots.forEach((b, i) => BOTS.push({ id: t.id + i, tier: t.id, tierName: t.name, name: b[0], elo: b[1], country: BOT_COUNTRY[t.id + i] || '', title: b[2] || RANKS[t.id + i] || '', hue: t.hue + i * 9, legend: t.id === 'g' })));
 const botById = id => BOTS.find(b => b.id === id) || BOTS[0];
 function initials(n) { const p = n.split(' '); return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : n.slice(0, 2)).toUpperCase(); }
 function avatar(name, hue, size, ring) {
@@ -1873,13 +1969,13 @@ function avatar(name, hue, size, ring) {
 const TITLES = [
   { id: 'gm', short: 'GM', name: 'Гроссмейстер', cls: 'gm' }, { id: 'im', short: 'IM', name: 'Международный мастер', cls: 'im' },
   { id: 'fm', short: 'FM', name: 'Мастер ФИДЕ', cls: 'fm' }, { id: 'kms', short: 'КМС', name: 'Кандидат в мастера спорта', cls: 'kms' },
-  { id: 'a1', short: 'I', name: 'I разряд (взрослый)', cls: 'gold' }, { id: 'a2', short: 'II', name: 'II разряд (взрослый)', cls: 'gold' }, { id: 'a3', short: 'III', name: 'III разряд (взрослый)', cls: 'gold' },
+  { id: 'a1', short: 'I', name: 'I спортивный разряд', cls: 'gold' }, { id: 'a2', short: 'II', name: 'II спортивный разряд', cls: 'gold' }, { id: 'a3', short: 'III', name: 'III спортивный разряд', cls: 'gold' },
   { id: 'y1', short: 'Ю I', name: 'I юношеский разряд', cls: 'silver' }, { id: 'y2', short: 'Ю II', name: 'II юношеский разряд', cls: 'silver' }, { id: 'y3', short: 'Ю III', name: 'III юношеский разряд', cls: 'silver' },
 ];
 function titleBadge(id, shortOnly) {
   const t = TITLES.find(x => x.id === id) || (id === 'GM' ? TITLES[0] : null);
   if (!t) return null;
-  return h('span', { class: 'tbadge ' + t.cls, title: t.name }, t.short);
+  return h('span', { class: 'tbadge ' + t.cls, 'data-tip': t.name }, t.short);
 }
 
 // ---------- ELO ----------
@@ -1919,7 +2015,10 @@ class Board {
     this.arrows = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.arrows.setAttribute('class', 'barrow'); this.arrows.setAttribute('viewBox', '0 0 80 80');
     this.badgeLayer = h('div', { class: 'bbadge' });
     this.coordL = h('div', { class: 'bcoord' });
-    this.root.append(this.sqLayer, this.coordL, this.pcLayer, this.arrows, this.badgeLayer);
+    this.annSq = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.annSq.setAttribute('class', 'bann under'); this.annSq.setAttribute('viewBox', '0 0 80 80');
+    this.ann = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.ann.setAttribute('class', 'bann'); this.ann.setAttribute('viewBox', '0 0 80 80');
+    this.uArrows = []; this.uSqs = [];
+    this.root.append(this.sqLayer, this.annSq, this.coordL, this.pcLayer, this.arrows, this.ann, this.badgeLayer);
     for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) {
       const s = r * 16 + f, d = h('div', { class: 'sq ' + (((r + f) & 1) ? 'lt' : 'dk'), 'data-s': s });
       this.sqLayer.append(d); this.sqEls[s] = d;
@@ -1946,6 +2045,7 @@ class Board {
   }
   setFlip(f) { if (this.flip === f) return; this.flip = f; this.layoutSquares(); this.drawCoords(); for (const [s, e] of this.els) this.place(e, s); this.refreshMarks(); this.clearBadges(true); }
   render(pos) {
+    this.clearAnn();
     this.pcLayer.innerHTML = ''; this.els.clear();
     for (let s = 0; s < 128; s++) {
       if (s & 0x88) { s += 7; continue; }
@@ -1955,6 +2055,7 @@ class Board {
     this.sel = -1; this.targets = []; this.refreshMarks();
   }
   move(m, pos, animate) {
+    this.clearAnn();
     const f = m & 127, t = (m >> 7) & 127, pr = (m >> 14) & 7, fl = (m >> 17) & 7;
     const e = this.els.get(f); if (!e) { this.render(pos); return; }
     const anim = animate && S.settings.anim;
@@ -2007,6 +2108,27 @@ class Board {
     hp.setAttribute('fill', color);
     this.arrows.append(ln, hp);
   }
+  // ---- user annotations (chess.com style: right-drag / long-press-drag arrows, right-click squares) ----
+  clearAnn() { if (!this.uArrows.length && !this.uSqs.length && !this.annPrev) return; this.uArrows = []; this.uSqs = []; this.annPrev = null; this.drawAnn(); }
+  annColor(e) { return e && e.shiftKey ? 'rgba(235,64,52,.85)' : e && (e.ctrlKey || e.metaKey) ? 'rgba(245,200,40,.9)' : e && e.altKey ? 'rgba(70,140,255,.85)' : 'rgba(129,182,76,.92)'; }
+  annToggle(f, t, c) {
+    if (f === t) { const i = this.uSqs.findIndex(x => x.s === f && x.c === c); if (i >= 0) this.uSqs.splice(i, 1); else { const j = this.uSqs.findIndex(x => x.s === f); if (j >= 0) this.uSqs.splice(j, 1); this.uSqs.push({ s: f, c }); } }
+    else { const i = this.uArrows.findIndex(x => x.f === f && x.t === t); if (i >= 0) { const same = this.uArrows[i].c === c; this.uArrows.splice(i, 1); if (!same) this.uArrows.push({ f, t, c }); } else this.uArrows.push({ f, t, c }); }
+    this.drawAnn();
+  }
+  drawAnn() {
+    const ns = 'http://www.w3.org/2000/svg'; this.ann.innerHTML = ''; this.annSq.innerHTML = '';
+    for (const q of this.uSqs) { const [c, r] = this.pos(q.s), re = document.createElementNS(ns, 'rect'); re.setAttribute('x', c * 10); re.setAttribute('y', r * 10); re.setAttribute('width', 10); re.setAttribute('height', 10); re.setAttribute('fill', q.c); re.setAttribute('opacity', '.7'); this.annSq.append(re); }
+    const all = this.uArrows.concat(this.annPrev && this.annPrev.f !== this.annPrev.t ? [this.annPrev] : []);
+    for (const a of all) {
+      const [c1, r1] = this.pos(a.f), [c2, r2] = this.pos(a.t), x1 = c1 * 10 + 5, y1 = r1 * 10 + 5, x2 = c2 * 10 + 5, y2 = r2 * 10 + 5;
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, px = -uy, py = ux, hl = 3.6, hw = 3.1, w = 1.35;
+      const bx = x2 - ux * hl, by = y2 - uy * hl, sx = x1 + ux * 1.2, sy = y1 + uy * 1.2;
+      const pg = document.createElementNS(ns, 'polygon');
+      pg.setAttribute('points', [[sx + px * w / 2, sy + py * w / 2], [bx + px * w / 2, by + py * w / 2], [bx + px * hw, by + py * hw], [x2, y2], [bx - px * hw, by - py * hw], [bx - px * w / 2, by - py * w / 2], [sx - px * w / 2, sy - py * w / 2]].map(q => q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' '));
+      pg.setAttribute('fill', a.c); pg.setAttribute('opacity', '.88'); this.ann.append(pg);
+    }
+  }
   clearHint() { this.hintSq = null; this.arrows.innerHTML = ''; this.refreshMarks(); }
   badge(s, html, cls) {
     const [c, r] = this.pos(s);
@@ -2023,13 +2145,26 @@ class Board {
   }
   bindEvents() {
     let drag = null;
+    let ad = null, lp = null; // annotation drag, long-press timer
+    this.root.addEventListener('contextmenu', e => e.preventDefault());
     this.root.addEventListener('pointerdown', e => {
-      if (e.button != null && e.button > 0) return;
       const s = this.sqAt(e.clientX, e.clientY); if (s < 0) return;
+      if (e.button === 2) { // right button: arrows / squares
+        e.preventDefault(); ad = { s, c: this.annColor(e), id: e.pointerId }; try { this.root.setPointerCapture(e.pointerId); } catch (er) { }
+        return;
+      }
+      if (e.button != null && e.button > 0) return;
+      if (this.uArrows.length || this.uSqs.length) this.clearAnn();
       drag = { s, x: e.clientX, y: e.clientY, moved: false, el: this.els.get(s), id: e.pointerId };
       this.kbd = false;
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') { // long press = draw arrow
+        clearTimeout(lp); const d0 = drag;
+        lp = setTimeout(() => { if (drag === d0 && !d0.moved) { drag = null; ad = { s: d0.s, c: this.annColor(null), id: d0.id }; if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) { } this.annPrev = { f: s, t: s, c: ad.c }; this.drawAnn(); } }, 380);
+      }
     });
     this.root.addEventListener('pointermove', e => {
+      if (ad) { const t = this.sqAt(e.clientX, e.clientY); if (t >= 0) { this.annPrev = { f: ad.s, t, c: ad.c }; this.drawAnn(); } return; }
+      if (drag && !drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 9) clearTimeout(lp);
       if (!drag) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 9 && drag.el && this.canDrag(drag.s)) {
         drag.moved = true; drag.el.classList.add('drag'); drag.el.style.zIndex = 9;
@@ -2042,6 +2177,8 @@ class Board {
       }
     });
     const end = e => {
+      clearTimeout(lp);
+      if (ad) { const a = ad; ad = null; this.annPrev = null; const t = this.sqAt(e.clientX, e.clientY); if (e.type === 'pointerup' && t >= 0) this.annToggle(a.s, t, a.c); else this.drawAnn(); return; }
       if (!drag) return; const d = drag; drag = null;
       if (d.moved) {
         d.el.classList.remove('drag'); d.el.style.zIndex = '';
@@ -2111,7 +2248,8 @@ function bookInit() {
   BOOKKEYS = new Map();
   for (const o of OPENINGS) {
     const g = new C.Game(); const toks = o.san.split(' ');
-    for (const t of toks) { const m = C.parseSan(g.pos, t); if (!m) break; g.play(m); BOOKKEYS.set(g.pos.key(), o.name); }
+    toks.forEach((t, ti) => { if (ti < 0) return; });
+    for (let ti = 0; ti < toks.length; ti++) { const m = C.parseSan(g.pos, toks[ti]); if (!m) break; g.play(m); const k = g.pos.key(); if (ti === toks.length - 1 || !BOOKKEYS.has(k)) BOOKKEYS.set(k, ti === toks.length - 1 ? o.name : null); }
   }
 }
 function bookMove(g) {
@@ -2143,6 +2281,12 @@ class GameUI {
     this.g = new C.Game(o.fen); this.over = false; this.hints = 0; this.undone = 0; this.token = 0; this.busy = false; this.sel = -1; this.moveCache = null;
     this.clock = this.tc ? [this.tc.base * 1000, this.tc.base * 1000] : null; this.running = false; this.lastTick = 0; this.thinking = false; this.pre = null; this.prePromise = null; this.firstMoves = [false, false];
     this.rated = this.mode === 'bot' && !!this.tc;
+    if (o.resume) {
+      const r = o.resume; this.hints = r.hints || 0; this.undone = r.undone || 0; this.rated = !!r.rated;
+      for (const u of r.moves) { const m = C.parseUci(this.g.pos, u); if (!m) break; this.g.play(m); }
+      const n = this.g.moves.length; this.firstMoves = [n > 0, n > 1];
+      if (this.tc && r.clock) { this.clock = r.clock.slice(); this.running = this.firstMoves[0] && this.firstMoves[1]; this.lastTick = performance.now(); }
+    }
     this.build();
   }
   build() {
@@ -2183,7 +2327,7 @@ class GameUI {
     if (this.mode === 'pvp') return { name: color === 'w' ? 'Белые' : 'Чёрные', sub: '', hue: color === 'w' ? 210 : 260, title: '' };
     if (color === this.my) return { name: S.name, sub: String(S.ratings[tcCat(this.tc) || 'rapid']), hue: 215, title: S.title };
     if (this.mode === 'coach') return { name: 'Тренер', sub: String(this.bot.elo), hue: 210, title: '' };
-    return { name: this.bot.name, sub: String(this.bot.elo), hue: this.bot.hue, title: this.bot.title };
+    return { name: this.bot.name, sub: String(this.bot.elo), hue: this.bot.hue, title: this.bot.title, country: this.bot.country };
   }
   botTalk(ev, prob) {
     if (this.mode === 'pvp' || !this.bot || this.over && ev !== 'win' && ev !== 'lose' && ev !== 'draw') return;
@@ -2207,6 +2351,7 @@ class GameUI {
       const i = this.info(c); p.color = c;
       p.av.replaceWith(p.av = avatar(i.name, i.hue, 40, i.title === 'GM')); 
       p.nm.innerHTML = ''; p.nm.append(i.name);
+      if (i.country) { const fl = flag(i.country, 18); if (fl) { fl.style.marginLeft = '6px'; p.nm.append(fl); } }
       if (i.sub) p.nm.append(h('small', null, i.sub));
       if (i.title) p.nm.append(titleBadge(i.title));
     }
@@ -2318,6 +2463,7 @@ class GameUI {
       else if (this.running) this.lastTick = performance.now();
     }
     this.board.move(m, this.g.pos, animate); this.board.setLast(m);
+    this.saveLive();
     const chk = this.g.pos.inCheck(); this.board.setCheck(chk ? this.g.pos.ksq[this.g.pos.side > 0 ? 0 : 1] : -1);
     if (san.includes('#')) { } else if (chk) { SFX.check(); vib(30); } else if ((m >> 17) & 2) SFX.castle(); else if (cap) { SFX.capture(); vib(15); } else SFX.move();
     this.updMoves(); this.updCaptured(); this.updClocks(); this.chatter(m, byUser, cap, chk);
@@ -2374,28 +2520,42 @@ class GameUI {
     SFX.good();
   }
   say(t) { this.coachBox.lastChild.textContent = t; }
+  sayCls(cls, text, extra) {
+    const box = this.coachBox.lastChild; box.innerHTML = '';
+    box.append(h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800 } }, clsIcon(cls), CLS[cls][1] + (extra ? ' · ' + extra : '')), h('div', { style: { marginTop: '3px' } }, text));
+  }
   setCoachFace(mood) { this.coachBox.firstChild.replaceWith(botFace('coach', 34, false, mood)); }
   coachEnd(outcome, reason) {
-    if (this.mode !== 'coach') return null;
-    const happy = outcome === 'w', sad = outcome === 'l' || reason === 'stalemate';
-    const mood = happy ? 'happy' : sad ? 'sad' : null;
-    const txt = happy ? 'Ура, ты победил! Я так рад! Отличная партия!' : reason === 'stalemate' ? 'Пат… Так обидно! Победа была так близко. В следующий раз будь внимательнее!' : outcome === 'l' ? 'Эх, проигрыш… Не расстраивайся, давай разберём ошибки в отчёте.' : 'Ничья — тоже неплохо. Можем сыграть ещё!';
-    this.setCoachFace(mood); this.say(txt); return { mood, txt };
+    const stale = reason === 'stalemate';
+    let mood = null, txt;
+    if (this.mode === 'pvp') { txt = 'Партия окончена. Разберите её в отчёте: я покажу лучшие и худшие ходы.'; }
+    else if (stale) { mood = 'sad'; txt = 'Пат… Так обидно! Победа была так близко. В следующий раз будь внимательнее!'; }
+    else if (outcome === 'w') { mood = 'happy'; txt = reason === 'mate' ? 'Мат! Ты победил, я так рад! Отличная партия!' : reason === 'resign' ? 'Соперник сдался, победа твоя! Поздравляю!' : reason === 'timeout' ? 'У соперника вышло время, победа за тобой!' : 'Ты победил! Я так рад! Отличная партия!'; }
+    else if (outcome === 'l') { mood = 'sad'; txt = reason === 'mate' ? 'Мат… Не расстраивайся, давай разберём ошибки в отчёте.' : reason === 'resign' ? 'Ты сдался… Бывает. Посмотрим, где можно было играть лучше.' : reason === 'timeout' ? 'Время вышло… Следи за часами! Разберём партию в отчёте.' : 'Эх, проигрыш… Не расстраивайся, разберём ошибки в отчёте.'; }
+    else { txt = 'Ничья — тоже неплохо! Можем сыграть ещё.'; }
+    try { this.setCoachFace(mood); this.say(txt); } catch (e) { }
+    return { mood, txt };
   }
   coachGrade(m, preRoots, prePromise, movesBefore, start) {
+    bookInit(); const bkey0 = this.g.pos.key(), nmv0 = this.g.moves.length;
     (async () => {
       const roots = preRoots || (prePromise ? await prePromise : null);
-      if (!roots || !roots.length) return;
+      const inBook = BOOKKEYS.has(bkey0) && nmv0 <= 24, bname = inBook ? (BOOKKEYS.get(bkey0) || 'продолжение теории') : null;
+      const mark = (cls, dest) => { this.board.clearBadges(); this.board.badge(dest, CLS[cls][0], 'c-' + cls); };
+      const dest = (m >> 7) & 127;
+      if (!roots || !roots.length) { if (bname) { this.sayCls('book', 'Теоретический ход.', bname); mark('book', dest); } return; }
       const u = C.uci(m), best = roots[0], me = roots.find(x => x.u === u);
-      if (!me || me.s == null || best.s == null) return;
+      if (!me || me.s == null || best.s == null) { if (bname) { this.sayCls('book', 'Теоретический ход.', bname); mark('book', dest); } return; }
       const loss = wp(best.s) - wp(me.s);
       let cls = me.u === best.u ? 'best' : loss <= 2 ? 'excellent' : loss <= 5 ? 'good' : loss <= 10 ? 'inacc' : loss <= 20 ? 'mistake' : 'blunder';
       const sec = roots[1] && roots[1].s != null ? roots[1].s : null, wb = wp(best.s);
       if (loss <= 2 && sec != null && wb - wp(sec) >= 15 && wb >= 20 && wb <= 97 && me.u === best.u) cls = 'great';
       try { const pp = new C.Pos().load(start); for (const x of movesBefore) pp.make(C.parseUci(pp, x)); if (loss <= 2 && isSac(pp, m) && wp(me.s) >= 45 && wb <= 92) cls = 'brilliant'; } catch (e) { }
+      if (bname && loss <= 6 && cls !== 'brilliant' && cls !== 'great') cls = 'book';
       const bs = sanOf(start, movesBefore, best.u);
-      this.say(coachText(cls, bs));
-      if (cls === 'brilliant') { this.board.badge((m >> 7) & 127, '!!', 'c-brilliant'); toast('!! Бриллиантовый ход'); SFX.win(); vib([30, 40, 30]); }
+      const BT = { book: 'Теоретический ход, так играют в дебюте.', brilliant: 'Блестяще! Жертва фигуры, которая оказывается сильнейшим продолжением.' };
+      this.sayCls(cls, BT[cls] || coachText(cls, bs), cls === 'book' ? bname : null); mark(cls, dest);
+      if (cls === 'brilliant') { toast('!! Бриллиантовый ход'); SFX.win(); vib([30, 40, 30]); }
       else if (cls === 'blunder' || cls === 'mistake') SFX.bad(); else if (cls === 'best' || cls === 'great') SFX.good();
       this.setCoachFace(cls === 'blunder' || cls === 'mistake' ? 'sad' : cls === 'brilliant' ? 'happy' : null);
     })();
@@ -2440,8 +2600,13 @@ class GameUI {
     if (!mat && cnt.length < 2) { this.finish('1/2-1/2', 'timeout-draw'); return; }
     this.finish(color === 'w' ? '0-1' : '1-0', 'timeout');
   }
+  saveLive() {
+    if (this.over) return;
+    try { S.live = { mode: this.mode, bot: this.bot, my: this.my, tc: this.tc, moves: this.g.moves.map(m => C.uci(m)), clock: this.clock ? this.clock.slice() : null, hints: this.hints, undone: this.undone, rated: this.rated, ts: Date.now() }; save(); } catch (e) { }
+  }
   finish(result, reason) {
     if (this.over) return;
+    S.live = null;
     this.over = true; this.running = false; this.token++; clearInterval(this.timer); this.thinking = false;
     const pos = this.g.pos;
     let outcome; // from my perspective (pvp: white)
@@ -2497,12 +2662,8 @@ class GameUI {
   }
   exit() {
     if (this.over) { this.leave(); return; }
-    if (this.g.moves.length < 2) { this.leave(true); return; }
-    confirmBox('Выйти из партии?', 'Текущая партия будет засчитана как поражение.', 'Выйти', () => {
-      const loser = this.mode === 'pvp' ? null : this.my;
-      if (this.mode === 'pvp') { this.leave(true); return; }
-      this.finish(loser === 'w' ? '0-1' : '1-0', 'resign'); const ov = $$('.ov'); ov.forEach(o => o.remove()); BACK.length = 0; this.leave();
-    }, true);
+    if (this.g.moves.length < 2) { S.live = null; save(); this.leave(true); return; }
+    confirmBox('Выйти из партии?', 'Партия сохранится. Её можно продолжить на вкладке «Игра». Чтобы сдаться, нажмите «Сдаться».', 'Выйти', () => { this.saveLive(); this.leave(true); }, false);
   }
   leave(silent) {
     clearInterval(this.timer); this.token++; this.over = true;
@@ -2672,7 +2833,7 @@ function applySettings() {
   const tvAuto = /Xbox|PlayStation|SMART-TV|SmartTV|Tizen|WebOS|AppleTV|CrKey|BRAVIA/i.test(ua) || (screen.width >= 1900 && !('ontouchstart' in window) && matchMedia('(pointer:coarse)').matches);
   const tv = st.tv === 'on' || (st.tv === 'auto' && tvAuto);
   r.classList.toggle('tv', tv); r.classList.toggle('lite', !!st.lite || tv);
-  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = st.theme === 'light' ? '#e9eefc' : '#0b0e1a';
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = st.theme === 'cc' ? '#ffffff' : st.theme === 'light' ? '#e9eefc' : '#0b0e1a';
 }
 function page(title, build, opts) { // full-screen page with back button
   const el = h('div', { class: 'pg' }); document.body.append(el);
@@ -2747,6 +2908,11 @@ const App = {
   renderGame(w) {
     w.append(h('h1', { class: 'ttl' }, 'Играть'));
     w.append(h('div', { class: 'rate' }, ...['rapid', 'blitz', 'bullet'].map(c => h('div', { class: 'glass' }, h('b', null, S.ratings[c]), h('span', null, CAT_NAME[c])))));
+    if (S.live && S.live.moves && S.live.moves.length >= 2) {
+      const L = S.live, nm = L.mode === 'pvp' ? 'Вдвоём' : (L.mode === 'coach' ? 'Тренер' : L.bot.name);
+      w.append(h('div', { class: 'glass', style: { padding: '14px', display: 'flex', gap: '12px', alignItems: 'center', margin: '0 0 14px' } }, L.mode === 'pvp' ? ico('two') : avatar(nm, L.bot.hue, 44), h('div', { class: 'grow', style: { flex: 1, minWidth: 0 } }, h('b', null, 'Незаконченная партия'), h('div', { class: 'mut', style: { fontSize: '.82rem' } }, nm + ' · ' + Math.ceil(L.moves.length / 2) + ' ход.')),
+        h('button', { class: 'btn pri sm', onclick: () => this.resume() }, 'Продолжить')));
+    }
     w.append(h('h2', { class: 'sec' }, 'Режимы'));
     const card = (icon, t, s, fn) => h('button', { class: 'card glass', onclick: () => { SFX.tap(); fn(); } }, ico(icon), h('div', { class: 't' }, t), h('div', { class: 's' }, s));
     w.append(h('div', { class: 'grid' },
@@ -2769,6 +2935,10 @@ const App = {
     });
     w.append(list);
   },
+  resume() {
+    const L = S.live; if (!L) return; SFXUnlock();
+    this.game = new GameUI({ mode: L.mode, bot: L.bot, color: L.my, tc: L.tc, resume: L });
+  },
   rematch(o) { const c = o.color === 'w' ? 'b' : (o.color === 'b' ? 'w' : o.color); this.start(Object.assign({}, o, { color: o.mode === 'pvp' ? 'w' : c })); },
   start(o) { SFXUnlock(); Eng.call('ana', { type: 'clear' }); this.game = new GameUI(o); },
   openSetup(mode) {
@@ -2785,7 +2955,7 @@ const App = {
           TIERS.find(t => t.id === tier).bots.forEach((b, i) => {
             const bot = botById(tier + i);
             botBox.append(h('button', { class: 'botcard' + (botId === bot.id ? ' on' : ''), onclick: () => { botId = bot.id; drawBots(); } },
-              avatar(bot.name, bot.hue, 44, bot.legend), h('div', { style: { flex: 1 } }, h('b', null, bot.name, bot.title ? titleBadge(bot.title) : null), h('span', null, 'Рейтинг ' + bot.elo)), botId === bot.id ? h('span', { style: { color: 'var(--ac2)', fontWeight: 800 } }, '✓') : null));
+              avatar(bot.name, bot.hue, 44, bot.legend), h('div', { style: { flex: 1 } }, h('b', null, bot.name, bot.title ? titleBadge(bot.title) : null), h('span', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, bot.country ? flag(bot.country, 20) : null, (bot.country ? COUNTRIES[bot.country] + ' · ' : '') + 'Рейтинг ' + bot.elo)), botId === bot.id ? h('span', { style: { color: 'var(--ac2)', fontWeight: 800 } }, '✓') : null));
           });
         };
         const drawTiers = () => { tierBox.innerHTML = ''; TIERS.forEach(t => tierBox.append(h('button', { class: 'pill' + (t.id === tier ? ' on' : ''), onclick: () => { tier = t.id; if (botById(botId).tier !== tier) botId = tier + 2; drawTiers(); drawBots(); } }, t.name))); };
@@ -2860,7 +3030,7 @@ const App = {
     w.append(h('h2', { class: 'sec' }, 'Оформление'));
     const th = h('div', { class: 'glass', style: { padding: '14px' } });
     th.append(h('div', { class: 'mut', style: { fontSize: '.8rem', marginBottom: '8px' } }, 'Тема приложения'),
-      h('div', { class: 'seg' }, ...[['dark', 'Тёмная'], ['light', 'Светлая'], ['amoled', 'AMOLED']].map(([k, n]) => h('button', { class: 'pill' + (st.theme === k ? ' on' : ''), onclick: () => set('theme', k) }, n))),
+      h('div', { class: 'seg' }, ...[['cc', 'Бело-зелёная'], ['dark', 'Тёмная'], ['light', 'Светлая'], ['amoled', 'AMOLED']].map(([k, n]) => h('button', { class: 'pill' + (st.theme === k ? ' on' : ''), onclick: () => set('theme', k) }, n))),
       h('div', { class: 'hr' }), h('div', { class: 'mut', style: { fontSize: '.8rem', marginBottom: '8px' } }, 'Цвет акцента'),
       h('div', { class: 'sw' }, ...[['blue', '#4f8cff'], ['green', '#2fbf71'], ['purple', '#9b6bff'], ['orange', '#ff9a3d'], ['red', '#ff5d5d'], ['pink', '#ff5fa8']].map(([k, c]) => h('button', { class: st.accent === k ? 'on' : '', style: { background: c }, 'aria-label': k, onclick: () => set('accent', k) }))),
       h('div', { class: 'hr' }), h('div', { class: 'mut', style: { fontSize: '.8rem', marginBottom: '8px' } }, 'Тема доски'),
@@ -2874,7 +3044,23 @@ const App = {
     w.append(tvRow, h('div', { class: 'glass list mt' }, tog('tv', 'Экономия ресурсов', 'lite', 'Без размытия стекла и фоновой анимации')));
     w.append(h('h2', { class: 'sec' }, 'Прочее'));
     const nav = (icon, t, s, fn) => h('button', { class: 'row', onclick: fn }, ico(icon), h('div', { class: 'grow' }, h('div', { class: 't' }, t), s ? h('div', { class: 's' }, s) : null), ico('chev', 'mut'));
-    w.append(h('div', { class: 'glass list' }, nav('gift', 'Промокоды и прочее', 'Ввести промокод', () => this.promo()), nav('telegram', 'Поддержка', 'Связаться с автором', () => this.support()), nav('info', 'О приложении', 'Chess Glass 1.0', () => this.about()), nav('trash', 'Сбросить все данные', 'Удалить партии и рейтинг', () => confirmBox('Сбросить данные?', 'Все партии, рейтинг и настройки будут удалены.', 'Сбросить', () => { try { localStorage.removeItem(SKEY); } catch (e) { } S = DEF(); location.reload(); }, true))));
+    w.append(h('div', { class: 'glass list' }, nav('info', 'Сохранение и перенос', 'Резервный код прогресса', () => this.backup()), nav('gift', 'Промокоды и прочее', 'Ввести промокод', () => this.promo()), nav('telegram', 'Поддержка', 'Связаться с автором', () => this.support()), nav('info', 'О приложении', 'Chess Glass 1.0', () => this.about()), nav('trash', 'Сбросить все данные', 'Удалить партии и рейтинг', () => confirmBox('Сбросить данные?', 'Все партии, рейтинг и настройки будут удалены.', 'Сбросить', () => { try { localStorage.removeItem(SKEY); } catch (e) { } S = DEF(); location.reload(); }, true))));
+  },
+  backup() {
+    sheet((sh, close) => {
+      let code = ''; try { code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) { }
+      const out = h('textarea', { class: 'inp', readonly: 'readonly', rows: 4, style: { width: '100%', fontSize: '.7rem', resize: 'none' } }); out.value = code;
+      const inp = h('textarea', { class: 'inp', rows: 3, placeholder: 'Вставьте код сюда', style: { width: '100%', fontSize: '.7rem', resize: 'none' } });
+      const msg = h('div', { class: 'mut', style: { minHeight: '1.3em', fontSize: '.85rem', marginTop: '6px' } });
+      sh.append(h('h3', null, 'Сохранение и перенос'),
+        h('div', { class: 'mut', style: { fontSize: '.85rem', marginBottom: '8px' } }, 'Прогресс хранится в этом браузере автоматически. Чтобы перенести его на другое устройство, скопируйте код и вставьте его там.'),
+        out, h('button', { class: 'btn mt', style: { width: '100%' }, onclick: () => { try { out.select(); navigator.clipboard.writeText(code).then(() => toast('Код скопирован'), () => { document.execCommand('copy'); toast('Код скопирован'); }); } catch (e) { try { document.execCommand('copy'); toast('Код скопирован'); } catch (e2) { } } } }, 'Скопировать код'),
+        h('h2', { class: 'sec', style: { margin: '16px 4px 8px' } }, 'Загрузить прогресс'), inp, msg,
+        h('button', { class: 'btn pri mt', style: { width: '100%' }, onclick: () => {
+          try { const o = JSON.parse(decodeURIComponent(escape(atob(inp.value.trim())))); if (!o || typeof o !== 'object' || !o.ratings) throw 0; localStorage.setItem(SKEY, JSON.stringify(o)); msg.style.color = 'var(--ok)'; msg.textContent = 'Готово, перезагружаю…'; setTimeout(() => location.reload(), 500); }
+          catch (e) { msg.style.color = 'var(--bad)'; msg.textContent = 'Код не подходит. Проверьте, что скопировали его целиком.'; }
+        } }, 'Загрузить'));
+    });
   },
   promo() {
     sheet((sh, close) => {
