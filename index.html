@@ -292,6 +292,22 @@ html[data-theme=cc] .splash .bar{background:rgba(255,255,255,.35)}html[data-them
 .cs{position:relative;cursor:pointer}.cs.lt{background:var(--lt)}.cs.dk{background:var(--dk)}.cs.ok{background:#6fcf6f!important}.cs.bad{background:#e55!important}
 .cs i{position:absolute;font-style:normal;font-weight:700;font-size:min(2.6vw,12px);opacity:.75;color:var(--dk)}.cs.dk i{color:var(--lt)}.cr{top:2px;left:3px}.cf{bottom:1px;right:3px}
 .cbig{font-size:3.2rem;font-weight:900;text-align:center;margin:8px 0;letter-spacing:.05em}.cinfo{display:flex;justify-content:space-between;padding:4px 2px;font-size:.95rem}
+.avatar.photo{border-radius:50%;background-size:cover;background-position:center;flex:none}.avbtn{position:relative;background:none;border:0;padding:0;cursor:pointer;color:inherit}.avedit{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#5d9948;color:#fff;font-size:.85rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+.conf i{top:-30px;width:auto;height:auto;background:none;border-radius:0;animation:cfall cubic-bezier(.3,.1,.5,1) forwards;display:block}
+.conf i b{display:block;animation:cspin linear infinite}
+@keyframes cfall{0%{transform:translate3d(0,0,0);opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx),112vh,0);opacity:.9}}
+@keyframes cspin{from{transform:rotate3d(1,.6,.3,0deg)}to{transform:rotate3d(1,.6,.3,360deg)}}
+
+.evbar.ev2{position:relative;height:18px}.evl{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:800;color:#fff;text-shadow:0 0 3px #000}.evl.m{color:#ffd34d}
+.mchip{margin-left:auto;padding:4px 9px;border-radius:10px;background:#5d9948;color:#fff;font-weight:900;font-size:.9rem}.mchip.neg{background:#b84a4a}
+
+.endlayer{position:absolute;inset:0;pointer-events:none}
+.etint{position:absolute;width:12.5%;height:12.5%;opacity:0;animation:efade .5s ease forwards}.etint.lose{background:#d84a43}.etint.win{background:#7dbb4f}.etint.draw{background:#9aa3b5}
+.ecrown{position:absolute;width:9.3%;height:9.3%;pointer-events:none;animation:pop .6s cubic-bezier(.2,1.6,.4,1) forwards;z-index:8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}.ecrown svg{width:100%;height:100%}
+.etag{position:absolute;padding:3px 9px;border-radius:14px;background:#fff;font-weight:900;font-size:min(3.6vw,15px);box-shadow:0 2px 6px rgba(0,0,0,.35);animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards;z-index:9;white-space:nowrap}
+.etag.lose{color:#d3362f}.etag.win{color:#4d8f2a}.etag.draw{color:#5d6679}
+@keyframes efade{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -1674,7 +1690,7 @@ function faceSVG(sp, hue) {
   const bc = sp.beardc || hd;
   if (sp.beard === 'full') s += `<path d="M26 54c0 22 10 30 24 30s24-8 24-30c-4 8-10 11-14 12-4-3-6-3-10-3s-6 0-10 3c-4-1-10-4-14-12z" fill="${bc}"/>`;
   if (sp.beard === 'goat') s += `<path d="M42 70q8 -4 16 0q-1 12 -8 14q-7-2 -8-14z" fill="${bc}"/>`;
-  if (sp.beard === 'stub') s += `<path d="M27 56c0 20 10 26 23 26s23-6 23-26c-3 10-12 16-23 16S30 66 27 56z" fill="${bc}" opacity=".28"/>`;
+  if (sp.beard === 'stub') s += `<path d="M27 56c0 20 10 26 23 26s23-6 23-26c-3 10-12 16-23 16S30 66 27 56z" fill="${bc}" opacity=".14"/>`;
   // front hair
   const H = {
     short: `<path d="M24 46c-2-22 8-32 26-32s28 10 26 32c-2-8-4-12-8-15-6 4-24 4-36 0-4 3-6 7-8 15z" fill="${hr}"/>`,
@@ -1686,13 +1702,11 @@ function faceSVG(sp, hue) {
     bun: `<path d="M24 46c-2-22 8-32 26-32s28 10 26 32c-2-9-4-14-9-17-10 4-24 3-34-3-5 4-8 11-9 20z" fill="${hr}"/>`,
     curly: `<g fill="${hr}"><circle cx="30" cy="30" r="9"/><circle cx="41" cy="22" r="10"/><circle cx="55" cy="21" r="10"/><circle cx="68" cy="29" r="9"/><circle cx="26" cy="42" r="6"/><circle cx="74" cy="42" r="6"/></g>`,
     bald: `<path d="M26 40c2-14 12-20 24-20s22 6 24 20c-3-3-6-5-9-6-10-3-20-3-30 0-3 1-6 3-9 6z" fill="${hr}" opacity=".35"/>`,
-    cap: `<path d="M24 44c-1-20 9-30 26-30s27 10 26 30z" fill="${sp.cap || '#2a3b6b'}"/><path d="M20 44h60c0 3-6 4-30 4s-30-1-30-4z" fill="${shade(sp.cap || '#2a3b6b', -.2)}"/>`,
+    cap: `<path d="M25 38c-1-19 9-27 25-27s26 8 25 27z" fill="${sp.cap || '#2a3b6b'}"/><path d="M19 38h62c0 3-6 4-31 4s-31-1-31-4z" fill="${shade(sp.cap || '#2a3b6b', -.2)}"/>`,
     rec: `<path d="M27 40c0-14 10-22 23-22s23 8 23 22c-2-5-5-8-8-9-9 3-21 3-30 0-3 1-6 4-8 9z" fill="${hr}"/><path d="M24 50c-2-8 0-14 2-16-1 8 0 12 1 16zM76 50c2-8 0-14-2-16 1 8 0 12-1 16z" fill="${hr}"/>`,
   };
   s += H[sp.style || 'short'];
-  if (sp.style !== 'bald' && sp.style !== 'cap') s += `<g fill="none" stroke-linecap="round"><path d="M34 26q14-8 30-2" stroke="#fff" stroke-width="3" opacity=".22"/><path d="M30 34q5-9 14-12M58 20q9 2 14 10" stroke="${hd}" stroke-width="1.4" opacity=".5"/></g>`;
-  if (sp.style === 'cap') s += `<path d="M32 26q16-9 34-2" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/>`;
-  s += `<ellipse cx="50" cy="34" rx="14" ry="5" fill="#fff" opacity=".08"/>`;
+  if (sp.style !== 'bald' && sp.style !== 'cap') s += `<path d="M36 25q13-7 27-2" stroke="#fff" stroke-width="2.6" opacity=".2" fill="none" stroke-linecap="round"/>`;
   // eyes
   const ey = 52, ex = 15;
   const hp = sp.mood === 'happy', sd = sp.mood === 'sad';
@@ -1866,6 +1880,7 @@ const ICON = {
 const ico = (n, cls) => h('span', { class: 'ico ' + (cls || ''), html: ICON[n] });
 
 // ---------- store ----------
+const DONATE_URL = ''; // сюда вставляется ссылка на страницу донатов
 const SKEY = 'chessglass_v1';
 const DEF = () => ({
   v: 1, name: 'Игрок', title: '', admin: false, avatar: 0,
@@ -2005,6 +2020,7 @@ function initials(n) { const p = n.split(' '); return (p.length > 1 ? p[0][0] + 
 function avatar(name, hue, size, ring) {
   const cc = COACHES.find(c => c.name === name); if (cc) return botFace(cc.id, size, ring);
   const bb = BOTS.find(x => x.name === name); if (bb) return botFace(bb.id, size, ring);
+  if (S.avatar && name === S.name) return h('div', { class: 'avatar photo' + (ring ? ' ring' : ''), style: { width: size + 'px', height: size + 'px', backgroundImage: 'url(' + S.avatar + ')' } });
   return h('div', { class: 'avatar' + (ring ? ' ring' : ''), style: { width: size + 'px', height: size + 'px', fontSize: Math.round(size * 0.38) + 'px', background: `linear-gradient(135deg,hsl(${hue} 70% 58%),hsl(${(hue + 40) % 360} 70% 38%))` } }, initials(name));
 }
 
@@ -2178,7 +2194,15 @@ class Board {
     const b = h('div', { class: 'bdg ' + (cls || ''), html, style: { left: (c * 12.5 + 7.2) + '%', top: (r * 12.5 - 1.5) + '%' } });
     this.badgeLayer.append(b); return b;
   }
-  clearBadges() { this.badgeLayer.innerHTML = ''; }
+  clearBadges() { this.badgeLayer.innerHTML = ''; if (this.endLayer) this.endLayer.innerHTML = ''; }
+  endTag(s, kind, text) {
+    if (!this.endLayer) { this.endLayer = h('div', { class: 'endlayer' }); this.root.insertBefore(this.endLayer, this.pcLayer); }
+    const [c, r] = this.pos(s), L = c * 12.5, T = r * 12.5;
+    this.endLayer.append(h('div', { class: 'etint ' + kind, style: { left: L + '%', top: T + '%' } }));
+    const e = this.els.get(s); if (e && kind === 'win') e.style.opacity = '.18';
+    if (kind === 'win') this.badgeLayer.append(h('div', { class: 'ecrown', style: { left: (L + 1.6) + '%', top: (T + 1.6) + '%' }, html: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><rect x="5" y="20" width="14" height="2" rx="1" fill="#fff"/></svg>' }));
+    this.badgeLayer.append(h('div', { class: 'etag ' + kind, style: { left: Math.min(L - 2, 70) + '%', top: Math.max(T - 5.5, 0.5) + '%' } }, text));
+  }
   sqAt(x, y) {
     const rc = this.root.getBoundingClientRect();
     const c = Math.floor((x - rc.left) / rc.width * 8), r = Math.floor((y - rc.top) / rc.height * 8);
@@ -2322,7 +2346,7 @@ function coachText(cls, bestSan) {
 // ================= Game screen =================
 class GameUI {
   constructor(o) {
-    this.o = o; this.mode = o.mode; this.bot = o.bot || null; this.tc = o.tc || null; this.my = o.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : (o.color || 'w');
+    this.o = o; this.net = o.net || null; this.mode = o.mode; this.bot = o.bot || null; this.tc = o.tc || null; this.my = o.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : (o.color || 'w');
     this.g = new C.Game(o.fen); this.preQ = []; this.over = false; this.hints = 0; this.undone = 0; this.token = 0; this.busy = false; this.sel = -1; this.moveCache = null;
     this.clock = this.tc ? [this.tc.base * 1000, this.tc.base * 1000] : null; this.running = false; this.lastTick = 0; this.thinking = false; this.pre = null; this.prePromise = null; this.firstMoves = [false, false];
     this.rated = this.mode === 'bot' && !!this.tc;
@@ -2332,6 +2356,7 @@ class GameUI {
       const n = this.g.moves.length; this.firstMoves = [n > 0, n > 1];
       if (this.tc && r.clock) { this.clock = r.clock.slice(); this.running = this.firstMoves[0] && this.firstMoves[1]; this.lastTick = performance.now(); }
     }
+    if (this.net) this.net.handler = m => this.onNet(m);
     this.build();
   }
   build() {
@@ -2347,7 +2372,7 @@ class GameUI {
     this.pTop = this.panel(); this.pBot = this.panel();
     this.coachBox = h('div', { class: 'coachbox glass', style: { display: this.mode === 'coach' ? 'flex' : 'none' } }, avatar(COACH().name, 210, 34), h('div', { class: 'grow', style: { flex: 1 } }, 'Привет! Я твой тренер. Играй, а я буду подсказывать и разбирать ходы.'));
     this.mv = h('div', { class: 'mv' });
-    const canHelp = this.mode !== 'pvp';
+    const canHelp = this.mode !== 'pvp' && this.mode !== 'net';
     this.btnHint = this.abtn('bulb', 'Подсказка', () => this.hint(), !canHelp);
     this.btnUndo = this.abtn('undo', 'Отмена', () => this.undo(), !canHelp);
     this.btnDraw = this.abtn('half', 'Ничья', () => this.offerDraw());
@@ -2375,7 +2400,7 @@ class GameUI {
     return { name: this.bot.name, sub: String(this.bot.elo), hue: this.bot.hue, title: this.bot.title, country: this.bot.country };
   }
   botTalk(ev, prob) {
-    if (this.mode === 'pvp' || !this.bot || this.over && ev !== 'win' && ev !== 'lose' && ev !== 'draw') return;
+    if (this.mode === 'pvp' || this.mode === 'net' || !this.bot || this.over && ev !== 'win' && ev !== 'lose' && ev !== 'draw') return;
     if (prob != null && Math.random() > prob) return;
     const now = performance.now(); if (ev !== 'win' && ev !== 'lose' && ev !== 'draw' && ev !== 'start' && now - (this.lastSay || 0) < 4500) return; this.lastSay = now;
     const txt = this.mode === 'coach' ? (ev === 'start' ? botSay({ tier: 'z' }, 'start') : botSay({ tier: 'l' }, ev)) : botSay(this.bot, ev); if (!txt) return;
@@ -2521,6 +2546,7 @@ class GameUI {
     const cap = pos.b[(m >> 7) & 127] || (m >> 17 & 1);
     const prePromise = this.prePromise, preRoots = this.pre, preFen = this.g.moves.map(C.uci), startFen = this.g.start;
     const san = this.g.play(m);
+    if (byUser && this.net) { const uu = C.uci(m); setTimeout(() => this.net && this.net.send({ t: 'm', u: uu, c: this.clock ? this.clock.slice() : null }), 0); }
     this.moveCache = null;
     if (this.clock) {
       if (this.firstMoves[mover]) { this.clock[mover] += this.tc.inc * 1000; } else this.firstMoves[mover] = true;
@@ -2541,6 +2567,7 @@ class GameUI {
   next() {
     if (this.over) return;
     if (this.mode === 'pvp') return;
+    if (this.mode === 'net') { if ((this.g.pos.side > 0 ? 'w' : 'b') === this.my) this.runPre(); return; }
     const turn = this.g.pos.side > 0 ? 'w' : 'b';
     if (turn !== this.my) this.botMove();
     else { if (this.mode === 'coach') this.preAnalyse(); this.runPre(); }
@@ -2594,7 +2621,7 @@ class GameUI {
     const stale = reason === 'stalemate';
     let mood = null, txt;
     const vo = COACH().id;
-    if (this.mode === 'pvp') { txt = 'Партия окончена. Разберите её в отчёте: я покажу лучшие и худшие ходы.'; }
+    if (this.mode === 'pvp' || this.mode === 'net') { txt = 'Партия окончена. Разберите её в отчёте: я покажу лучшие и худшие ходы.'; }
     else if (stale) { mood = 'sad'; txt = 'Пат… Так обидно! Победа была так близко. В следующий раз будь внимательнее!'; }
     else if (outcome === 'w') { mood = 'happy'; txt = reason === 'mate' ? 'Мат! Ты победил, я так рад! Отличная партия!' : reason === 'resign' ? 'Соперник сдался, победа твоя! Поздравляю!' : reason === 'timeout' ? 'У соперника вышло время, победа за тобой!' : 'Ты победил! Я так рад! Отличная партия!'; }
     else if (outcome === 'l') { mood = 'sad'; txt = reason === 'mate' ? 'Мат… Не расстраивайся, давай разберём ошибки в отчёте.' : reason === 'resign' ? 'Ты сдался… Бывает. Посмотрим, где можно было играть лучше.' : reason === 'timeout' ? 'Время вышло… Следи за часами! Разберём партию в отчёте.' : 'Эх, проигрыш… Не расстраивайся, разберём ошибки в отчёте.'; }
@@ -2618,7 +2645,7 @@ class GameUI {
       let cls = me.u === best.u ? 'best' : loss <= 2 ? 'excellent' : loss <= 5 ? 'good' : loss <= 10 ? 'inacc' : loss <= 20 ? 'mistake' : 'blunder';
       const sec = roots[1] && roots[1].s != null ? roots[1].s : null, wb = wp(best.s);
       if (loss <= 2 && sec != null && wb - wp(sec) >= 15 && wb >= 20 && wb <= 97 && me.u === best.u) cls = 'great';
-      try { const pp = new C.Pos().load(start); for (const x of movesBefore) pp.make(C.parseUci(pp, x)); if (loss <= 2 && isSac(pp, m) && wp(me.s) >= 45 && wb <= 92) cls = 'brilliant'; } catch (e) { }
+      try { const pp = new C.Pos().load(start); for (const x of movesBefore) pp.make(C.parseUci(pp, x)); if (loss <= 4 && isSac(pp, m) && wp(me.s) >= 40 && wb <= 95) cls = 'brilliant'; } catch (e) { }
       if (bname && loss <= 6 && cls !== 'brilliant' && cls !== 'great') cls = 'book';
       const bs = sanOf(start, movesBefore, best.u);
       const BT = { book: 'Теоретический ход, так играют в дебюте.', brilliant: 'Блестяще! Жертва фигуры, которая оказывается сильнейшим продолжением.' };
@@ -2644,15 +2671,26 @@ class GameUI {
     this.updMoves(); this.updCaptured(); this.updClocks(); SFX.tap();
     if ((this.g.pos.side > 0 ? 'w' : 'b') !== this.my) this.next(); else if (this.mode === 'coach') this.preAnalyse();
   }
+  onNet(m) {
+    if (this.over) return;
+    if (m.t === 'm') { const mv = C.parseUci(this.g.pos, m.u); if (!mv || (this.g.pos.side > 0 ? 'w' : 'b') === this.my) { toast('Рассинхрон ходов'); return; } this.applyMove(mv, false, true); if (m.c && this.clock) { const oi = this.my === 'w' ? 1 : 0; this.clock[oi] = m.c[oi]; this.updClocks(); } }
+    else if (m.t === 'flag') this.finish(this.my === 'w' ? '1-0' : '0-1', 'timeout');
+    else if (m.t === 'resign') this.finish(this.my === 'w' ? '1-0' : '0-1', 'resign');
+    else if (m.t === 'draw') confirmBox('Ничья?', this.bot.name + ' предлагает ничью.', 'Принять', () => { this.net && this.net.send({ t: 'drawok' }); this.finish('1/2-1/2', 'agreed'); }, false);
+    else if (m.t === 'drawok') this.finish('1/2-1/2', 'agreed');
+    else if (m.t === 'gone') confirmBox('Соперник отключился', 'Связь потеряна. Засчитать тебе победу?', 'Засчитать', () => this.finish(this.my === 'w' ? '1-0' : '0-1', 'resign'), false);
+  }
   resign() {
     if (this.over) return;
     confirmBox('Сдаться?', 'Партия будет засчитана как поражение.', 'Сдаться', () => {
       const loser = this.mode === 'pvp' ? (this.g.pos.side > 0 ? 'w' : 'b') : this.my;
+      if (this.net) this.net.send({ t: 'resign' });
       this.finish(loser === 'w' ? '0-1' : '1-0', 'resign');
     }, true);
   }
   async offerDraw() {
     if (this.over) return;
+    if (this.net) { this.net.send({ t: 'draw' }); toast('Предложение ничьей отправлено'); return; }
     if (this.mode === 'pvp') { confirmBox('Ничья?', 'Оба игрока согласны на ничью?', 'Да, ничья', () => this.finish('1/2-1/2', 'agreed')); return; }
     if (this.g.moves.length < 10) { toast('Слишком рано для ничьей'); return; }
     const a = gameArgs(this.g); const r = await Eng.call('ana', Object.assign({ type: 'best', depth: 3, ms: 600 }, a));
@@ -2661,6 +2699,7 @@ class GameUI {
   }
   timeout(color) {
     if (this.over) return;
+    if (this.net) { if (color === this.my) { this.net.send({ t: 'flag' }); this.finish(color === 'w' ? '0-1' : '1-0', 'timeout'); } return; }
     // opponent with insufficient material -> draw
     const win = color === 'w' ? 'b' : 'w'; let mat = false;
     for (let s = 0; s < 128; s++) { if (s & 0x88) { s += 7; continue; } const p = this.g.pos.b[s]; if (p && (p > 0) === (win === 'w') && Math.abs(p) !== 6 && (Math.abs(p) > 3 || Math.abs(p) === 1)) mat = true; }
@@ -2669,7 +2708,7 @@ class GameUI {
     this.finish(color === 'w' ? '0-1' : '1-0', 'timeout');
   }
   saveLive() {
-    if (this.over) return;
+    if (this.over || this.mode === 'net') return;
     try { S.live = { mode: this.mode, bot: this.bot, my: this.my, tc: this.tc, moves: this.g.moves.map(m => C.uci(m)), clock: this.clock ? this.clock.slice() : null, hints: this.hints, undone: this.undone, rated: this.rated, ts: Date.now() }; save(); } catch (e) { }
   }
   finish(result, reason) {
@@ -2691,8 +2730,9 @@ class GameUI {
     if (this.mode !== 'pvp') { S.stats[outcome === 'w' ? 'w' : outcome === 'l' ? 'l' : 'd']++; }
     const rec = {
       id: Date.now(), ts: Date.now(), mode: this.mode, bot: this.bot ? { id: this.bot.id, name: this.bot.name, elo: this.bot.elo, title: this.bot.title } : null,
-      my: this.my, tc: this.tc, result, reason, start: this.g.start, moves: this.g.moves.map(C.uci), sans: this.g.sans.slice(), outcome, delta, cat: this.rated ? cat : null, rated: !!(this.rated && cat),
+      names: this.mode === 'net' ? (this.my === 'w' ? [S.name, this.bot.name] : [this.bot.name, S.name]) : undefined, my: this.my, tc: this.tc, result, reason, start: this.g.start, moves: this.g.moves.map(C.uci), sans: this.g.sans.slice(), outcome, delta, cat: this.rated ? cat : null, rated: !!(this.rated && cat),
     };
+    if (this.mode === 'net') { const f = (S.friends || []).find(x => x.name === this.bot.name); if (f) { f[outcome]++; } }
     S.games.unshift(rec); if (S.games.length > 200) S.games.length = 200; saveNow();
     if (window.App) App.refresh();
     this.lastRec = rec;
@@ -2700,10 +2740,12 @@ class GameUI {
     const wk = pos.ksq[0], bk = pos.ksq[1];
     const winner = result === '1-0' ? 'w' : result === '0-1' ? 'b' : null;
     const bd = this.board; bd.clearHint();
-    if (!winner) { bd.badge(wk, '½', 'dr'); bd.badge(bk, '½', 'dr'); SFX.draw(); }
+    if (!winner) { bd.badge(wk, '½', 'dr'); bd.badge(bk, '½', 'dr'); SFX.draw(); setTimeout(() => { const dl = reason === 'stalemate' ? 'Пат' : 'Ничья'; bd.endTag(wk, 'draw', dl); bd.endTag(bk, 'draw', dl); }, 700); }
     else {
       const wsq = winner === 'w' ? wk : bk, lsq = winner === 'w' ? bk : wk;
       bd.badge(wsq, CROWN, 'win'); bd.badge(lsq, reason === 'mate' ? '#' : (reason === 'resign' ? FLAGSVG : '⏱'), reason === 'mate' ? 'mate' : 'res');
+      const lt = { mate: 'Мат', resign: 'Сдача', timeout: 'Время' }[reason] || 'Конец';
+      setTimeout(() => { bd.endTag(lsq, 'lose', lt); bd.endTag(wsq, 'win', 'Победа'); }, reason === 'mate' ? 900 : 600);
       if (outcome === 'w' || this.mode === 'pvp') { SFX.win(); vib([40, 60, 40]); } else SFX.lose();
     }
     if (outcome === 'w' || (this.mode === 'pvp' && winner)) confetti();
@@ -2730,35 +2772,45 @@ class GameUI {
         };
         if (rec.sum) fill(); else analyzeGame(rec).then(fill).catch(() => { cnt.remove(); });
       }
+      if (this.mode === 'net' && !(S.friends || []).some(f => f.name === this.bot.name)) {
+        const fb = h('button', { class: 'btn sm', style: { width: '100%', marginTop: '8px' }, onclick: () => { S.friends = S.friends || []; const f = { name: this.bot.name, w: 0, l: 0, d: 0 }; f[rec.outcome]++; S.friends.push(f); save(); fb.remove(); toast('Добавлен в друзья'); } }, 'Добавить в друзья');
+        sh.append(fb);
+      }
       const ce = this.coachEnd(rec.outcome, rec.reason);
       if (ce) sh.append(h('div', { class: 'coachend glass mt' }, botFace(COACH().id, 64, false, ce.mood), h('div', { class: 'grow' }, h('b', null, COACH().name), h('div', { style: { fontSize: '.88rem' } }, ce.txt))));
       if (rec.rated) sh.append(h('div', { class: 'cen mt' }, h('b', null, CAT_NAME[rec.cat] + ': ' + before + ' → ' + after + '  '), h('span', { class: 'delta ' + (rec.delta >= 0 ? 'p' : 'm') }, (rec.delta >= 0 ? '+' : '') + rec.delta)));
       else sh.append(h('div', { class: 'cen mt mut', style: { fontSize: '.85rem' } }, this.mode === 'pvp' ? 'Игра вдвоём без рейтинга' : (!this.tc ? 'Партия без времени: рейтинг не меняется' : 'Подсказки или отмена хода: партия без рейтинга')));
       sh.append(h('div', { class: 'btns' },
         h('button', { class: 'btn pri bigbtn', style: { gridColumn: '1 / -1' }, onclick: () => { close(); this.leave(); showReview(rec, true); } }, 'Отчёт о партии'),
-        h('button', { class: 'btn', onclick: () => { close(); this.leave(); App.rematch(this.o); } }, 'Реванш'),
-        h('button', { class: 'btn', onclick: () => { close(); this.leave(); App.openSetup(this.mode); } }, 'Новая партия'),
+        this.mode === 'net' ? null : h('button', { class: 'btn', onclick: () => { close(); this.leave(); App.rematch(this.o); } }, 'Реванш'),
+        h('button', { class: 'btn', onclick: () => { close(); this.leave(); this.mode === 'net' ? netMenu() : App.openSetup(this.mode); } }, 'Новая партия'),
         ));
       sh.append(h('button', { class: 'endx', 'aria-label': 'Закрыть', onclick: () => close() }, '✕'));
     }, { mid: true, cls: 'endsheet', onClose: () => { } });
   }
   exit() {
     if (this.over) { this.leave(); return; }
+    if (this.net) { confirmBox('Выйти из партии?', 'Выход засчитывается как сдача.', 'Выйти', () => { this.net.send({ t: 'resign' }); this.finish(this.my === 'w' ? '0-1' : '1-0', 'resign'); this.leave(); }, true); return; }
     if (this.g.moves.length < 2) { S.live = null; save(); this.leave(true); return; }
     confirmBox('Выйти из партии?', 'Партия сохранится. Её можно продолжить на вкладке «Игра». Чтобы сдаться, нажмите «Сдаться».', 'Выйти', () => { this.saveLive(); this.leave(true); }, false);
   }
   leave(silent) {
-    clearInterval(this.timer); this.token++; this.over = true;
+    clearInterval(this.timer); this.token++; this.over = true; if (this.net) { this.net.close(); this.net = null; }
     if (this.removeBack) this.removeBack();
     $('#game').classList.remove('on'); $('#game').innerHTML = '';
     if (window.App) App.refresh();
   }
 }
 function confetti() {
-  const n = document.documentElement.classList.contains('tv') ? 24 : 60, box = h('div', { class: 'conf' }); document.body.append(box);
-  const cols = ['#ffd34d', '#ff6b6b', '#58d68d', '#4f8cff', '#b05cff', '#fff'];
-  for (let i = 0; i < n; i++) box.append(h('i', { style: { left: Math.random() * 100 + '%', background: cols[i % 6], animationDuration: (2 + Math.random() * 2) + 's', animationDelay: Math.random() * .6 + 's', transform: `rotate(${Math.random() * 360}deg)` } }));
-  setTimeout(() => box.remove(), 4800);
+  const tv = document.documentElement.classList.contains('tv'), n = tv ? 45 : 140, box = h('div', { class: 'conf' }); document.body.append(box);
+  const cols = ['#ffd34d', '#ff5d5d', '#5fd68a', '#4f9bff', '#b565ff', '#ff8fd0', '#ffffff', '#ff9a3c'];
+  for (let i = 0; i < n; i++) {
+    const w = 6 + Math.random() * 7, round = Math.random() < .25, dur = 2.6 + Math.random() * 2.4;
+    const p = h('i', { style: { left: (Math.random() * 104 - 2) + '%', animationDuration: dur + 's', animationDelay: (Math.random() * 1.1) + 's', '--dx': (Math.random() * 160 - 80) + 'px' } },
+      h('b', { style: { width: w + 'px', height: (round ? w : w * 1.6) + 'px', background: cols[i % cols.length], borderRadius: round ? '50%' : '2px', animationDuration: (.5 + Math.random() * .9) + 's' } }));
+    box.append(p);
+  }
+  setTimeout(() => box.remove(), 6800);
 }
 function SFXUnlock() { actx(); }
 
@@ -2768,7 +2820,7 @@ function isSac(pos, m) { // pos = position BEFORE m; true if m gives up material
   let sac = false;
   if (pc < 2 || pc > 5) return false;
   pos.make(m);
-  for (const o of pos.legal()) { if (((o >> 7) & 127) === t) { const av = C.PV[Math.abs(pos.b[o & 127])]; pos.make(o); const defended = pos.attacked(t, mover); pos.unmake(o); if (C.PV[pc] - capv >= 250 && (av < C.PV[pc] || !defended)) { sac = true; break; } } }
+  for (const o of pos.legal()) { if (((o >> 7) & 127) === t) { const av = C.PV[Math.abs(pos.b[o & 127])]; pos.make(o); const defended = pos.attacked(t, mover); pos.unmake(o); if (C.PV[pc] - capv >= 200 && (av < C.PV[pc] || !defended)) { sac = true; break; } } }
   pos.unmake(m);
   return sac;
 }
@@ -2788,7 +2840,7 @@ async function analyzeGame(rec, onProgress) {
     if (me.u === best.u) cls = 'best'; else cls = loss <= 2 ? 'excellent' : loss <= 5 ? 'good' : loss <= 10 ? 'inacc' : loss <= 20 ? 'mistake' : 'blunder';
     const wBefore = wp(best.s);
     if (loss <= 2 && sec != null && wBefore - wp(sec) >= 15 && wBefore >= 20 && wBefore <= 97 && me.u === best.u) cls = 'great';
-    if (loss <= 2 && sac && wp(me.s) >= 45 && wBefore <= 92) cls = 'brilliant';
+    if (loss <= 4 && sac && wp(me.s) >= 40 && wBefore <= 95) cls = 'brilliant';
     if ((prevCls === 'mistake' || prevCls === 'blunder') && wBefore >= 75 && loss >= 10) cls = 'miss';
     if (m) { pos.make(m); const key = pos.key(); pos.unmake(m); if (BOOKKEYS.has(key) && i < 24 && loss <= 6) cls = 'book'; }
     ana.push({ best: best.u, sb: best.s, sp: me.s, cls, acc: Math.round(moveAcc(loss) * 10) / 10, loss });
@@ -2814,7 +2866,8 @@ function showReview(rec, auto) {
   board = new Board({ onTap: () => { } , canDrag: () => false });
   board.setFlip(rec.mode !== 'pvp' && rec.my === 'b');
   const info = h('div', { class: 'glass', style: { padding: '10px 14px', minHeight: '54px', display: 'flex', alignItems: 'center', gap: '10px' } });
-  const ev = h('div', { class: 'evbar' }, h('i', { style: { width: '50%' } }));
+  const evl = h('span', { class: 'evl' }), ev = h('div', { class: 'evbar ev2' }, h('i', { style: { width: '50%' } }), evl);
+  const mateOf = (s, rootPly) => { if (s == null || Math.abs(s) < 29800) return 0; const pl = 30000 - Math.abs(s) - (rootPly ? 0 : 1); return Math.max(0, Math.ceil(pl / 2)); };
   const graph = h('canvas', { class: 'graph', width: 640, height: 180 });
   const sumBox = h('div'), listBox = h('div', { class: 'glass list mt' });
   const pbar = h('div', { class: 'evbar mt', style: { display: 'none' } }, h('i', { style: { width: '0%', background: 'var(--ac)' } }));
@@ -2845,6 +2898,8 @@ function showReview(rec, auto) {
       } else info.append(h('b', null, rec.sans[ply - 1]));
     }
     const e = evalAt(ply); ev.firstChild.style.width = (e == null ? 50 : clamp(wp(e), 3, 97)) + '%';
+    if (e == null) evl.textContent = ''; else if (Math.abs(e) >= 29800) { const k = ply === 0 ? mateOf(rec.ana[0] ? rec.ana[0].sb : e, true) : mateOf(rec.ana[ply - 1].sp, false); evl.textContent = (e < 0 ? '−' : '') + (k ? 'M' + k : '#'); evl.className = 'evl m'; } else { evl.textContent = (e > 0 ? '+' : e < 0 ? '−' : '') + (Math.abs(e) / 100).toFixed(1); evl.className = 'evl'; }
+    { const a2 = ply > 0 && rec.ana && rec.ana[ply - 1]; if (a2 && Math.abs(a2.sp) >= 29800) { const k = mateOf(a2.sp, false); info.append(h('span', { class: 'mchip' + (a2.sp < 0 ? ' neg' : ''), title: 'Неизбежный мат' }, (k ? 'M' + k : '#'))); } }
     $$('.mrow', listBox).forEach(r => r.classList.toggle('cur', +r.dataset.i === ply));
     const cur = $('.mrow.cur', listBox); if (cur && cur.scrollIntoView) { }
     drawGraph();
@@ -3002,6 +3057,114 @@ function pgnImportSheet() {
   });
 }
 
+// ===== Игра по ссылке с другом (WebRTC, без сервера) =====
+const NET_ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+async function netPack(d) {
+  let bytes = new TextEncoder().encode(JSON.stringify({ t: d.type, s: d.sdp })), pre = 'r';
+  if (window.CompressionStream) { try { const cs = new CompressionStream('deflate-raw'), w = cs.writable.getWriter(); w.write(bytes); w.close(); bytes = new Uint8Array(await new Response(cs.readable).arrayBuffer()); pre = 'z'; } catch (e) { pre = 'r'; bytes = new TextEncoder().encode(JSON.stringify({ t: d.type, s: d.sdp })); } }
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return pre + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function netUnpack(text) {
+  const mm = /[#?&](?:j|a)=([A-Za-z0-9_-]+)/.exec(text), code = (mm ? mm[1] : text.replace(/\s+/g, '')).trim();
+  const pre = code[0]; let b = code.slice(1).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+  let bytes = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  if (pre === 'z') { const ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter(); w.write(bytes); w.close(); bytes = new Uint8Array(await new Response(ds.readable).arrayBuffer()); }
+  const j = JSON.parse(new TextDecoder().decode(bytes)); return { type: j.t, sdp: j.s };
+}
+class Net {
+  constructor() {
+    this.pc = new RTCPeerConnection(NET_ICE); this.dc = null; this.handler = null; this.onopen = null; this.closed = false;
+    this.pc.onconnectionstatechange = () => { const s = this.pc.connectionState; if ((s === 'failed' || s === 'closed' || s === 'disconnected') && !this.closed) { if (this.handler) this.handler({ t: 'gone' }); } };
+  }
+  bind(dc) {
+    this.dc = dc; dc.onopen = () => this.onopen && this.onopen();
+    dc.onmessage = e => { try { this.handler && this.handler(JSON.parse(e.data)); } catch (x) { } };
+    dc.onclose = () => { if (!this.closed && this.handler) this.handler({ t: 'gone' }); };
+  }
+  send(o) { try { if (this.dc && this.dc.readyState === 'open') this.dc.send(JSON.stringify(o)); } catch (e) { } }
+  gather() { return new Promise(res => { if (this.pc.iceGatheringState === 'complete') return res(); const f = () => { if (this.pc.iceGatheringState === 'complete') { this.pc.removeEventListener('icegatheringstatechange', f); res(); } }; this.pc.addEventListener('icegatheringstatechange', f); setTimeout(res, 4000); }); }
+  async createOffer() { this.bind(this.pc.createDataChannel('chess')); await this.pc.setLocalDescription(await this.pc.createOffer()); await this.gather(); return netPack(this.pc.localDescription); }
+  async acceptOffer(text) { this.pc.ondatachannel = e => this.bind(e.channel); await this.pc.setRemoteDescription(await netUnpack(text)); await this.pc.setLocalDescription(await this.pc.createAnswer()); await this.gather(); return netPack(this.pc.localDescription); }
+  async acceptAnswer(text) { await this.pc.setRemoteDescription(await netUnpack(text)); }
+  close() { this.closed = true; try { this.dc && this.dc.close(); this.pc.close(); } catch (e) { } }
+}
+function netCopy(text, ok) {
+  let done = false; try { navigator.clipboard && navigator.clipboard.writeText(text); done = true; } catch (e) { }
+  if (!done) { try { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); done = document.execCommand('copy'); t.remove(); } catch (e) { } }
+  toast(done ? (ok || 'Скопировано') : 'Выдели текст и скопируй вручную');
+}
+function netLaunch(net, color, oppName, tc) {
+  App.start({ mode: 'net', net, bot: { id: 'net', name: oppName || 'Соперник', elo: '', hue: 150, title: '', country: '' }, color, tc: tc || null });
+}
+function netBox(readonly, ph) { return h('textarea', { readonly: !!readonly, placeholder: ph || '', style: { width: '100%', height: '82px', borderRadius: '12px', padding: '10px', fontFamily: 'monospace', fontSize: '.72rem', boxSizing: 'border-box', background: 'rgba(127,127,127,.12)', color: 'inherit', border: 0, marginTop: '8px', wordBreak: 'break-all' } }); }
+function netMenu(prefill) {
+  if (typeof RTCPeerConnection === 'undefined') { toast('Этот браузер не поддерживает игру по сети'); return; }
+  sheet((sh, close) => {
+    sh.append(h('h3', null, 'Игра по ссылке с другом'), h('div', { class: 'mut', style: { fontSize: '.85rem' } }, 'Без регистрации и сервера: партия идёт напрямую между вашими браузерами.'),
+      h('button', { class: 'btn pri', style: { width: '100%', marginTop: '12px' }, onclick: () => { close(); setTimeout(netHost, 250); } }, 'Создать партию'),
+      h('button', { class: 'btn', style: { width: '100%', marginTop: '8px' }, onclick: () => { close(); setTimeout(() => netJoin(''), 250); } }, 'У меня есть ссылка или код'));
+    if (prefill) { close(); setTimeout(() => netJoin(prefill), 300); }
+  });
+}
+function netHost(opts) {
+  sheet((sh, close) => {
+    let col = 'w', net = null, busy = false, started = false, tcs = null;
+    const pills = h('div', { class: 'seg', style: { marginTop: '8px' } });
+    const dr = () => { pills.innerHTML = ''; [['w', 'Белыми'], ['b', 'Чёрными'], ['r', 'Случайно']].forEach(([k, n]) => pills.append(h('button', { class: 'pill' + (col === k ? ' on' : ''), onclick: () => { if (net) return; col = k; dr(); } }, n))); };
+    dr();
+    const tcBox = h('div'), catRow = h('div', { class: 'cat', style: { marginTop: '8px' } }), tcRow = h('div', { class: 'seg', style: { marginTop: '6px' } });
+    const dt = () => {
+      catRow.innerHTML = ''; tcRow.innerHTML = '';
+      catRow.append(h('button', { class: 'pill' + (!tcs ? ' on' : ''), onclick: () => { if (net) return; tcs = null; dt(); } }, 'Без времени'));
+      ['bullet', 'blitz', 'rapid'].forEach(c => catRow.append(h('button', { class: 'pill' + (tcs && tcs.cat === c ? ' on' : ''), onclick: () => { if (net) return; tcs = { cat: c, i: 0 }; dt(); } }, CAT_NAME[c])));
+      if (tcs) TCS[tcs.cat].forEach((x, i) => tcRow.append(h('button', { class: 'pill' + (tcs.i === i ? ' on' : ''), onclick: () => { if (net) return; tcs.i = i; dt(); } }, x.label)));
+    };
+    dt(); tcBox.append(h('div', { class: 'mut', style: { fontSize: '.85rem', marginTop: '10px' } }, 'Время:'), catRow, tcRow);
+    const st = h('div', { class: 'mut', style: { fontSize: '.85rem', marginTop: '8px', minHeight: '1.2em' } });
+    const area = h('div');
+    const go = h('button', { class: 'btn pri', style: { width: '100%', marginTop: '12px' }, onclick: async () => {
+      if (busy || net) return; busy = true; go.textContent = 'Создаю…';
+      try {
+        net = new Net(); const code = await net.createOffer(); const link = location.href.split('#')[0] + '#j=' + code;
+        go.remove(); area.append(h('div', { style: { marginTop: '10px', fontWeight: 700 } }, '1. Отправь другу ссылку'));
+        const lb = netBox(true); lb.value = link; lb.onclick = () => lb.select(); area.append(lb,
+          h('div', { class: 'btns', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' } },
+            h('button', { class: 'btn', onclick: () => netCopy(link, 'Ссылка скопирована') }, 'Копировать'),
+            h('button', { class: 'btn', onclick: () => { if (navigator.share) navigator.share({ title: 'Партия в Chess Glass', url: link }).catch(() => { }); else netCopy(link, 'Ссылка скопирована'); } }, 'Поделиться')),
+          h('div', { style: { marginTop: '12px', fontWeight: 700 } }, '2. Вставь ответ друга'));
+        const ab = netBox(false, 'Сюда вставь код, который пришлёт друг'); area.append(ab,
+          h('button', { class: 'btn pri', style: { width: '100%', marginTop: '8px' }, onclick: async () => {
+            try { st.textContent = 'Подключаюсь…'; await net.acceptAnswer(ab.value); } catch (e) { st.textContent = 'Код не подошёл. Попроси друга прислать его ещё раз.'; }
+          } }, 'Подключиться'));
+        const hc = col === 'r' ? (Math.random() < .5 ? 'w' : 'b') : col;
+        let opp = '';
+        net.onopen = () => { st.textContent = 'Друг подключился!'; net.send({ t: 'hi', name: S.name }); };
+        net.handler = m => { if (m.t === 'hi' && !started) { started = true; opp = m.name; const tcv = tcs ? TCS[tcs.cat][tcs.i] : null; net.send({ t: 'start', color: hc === 'w' ? 'b' : 'w', name: S.name, tc: tcv }); close(); netLaunch(net, hc, opp, tcv); } };
+      } catch (e) { st.textContent = 'Не удалось создать партию в этом браузере.'; go.textContent = 'Создать ссылку'; busy = false; net = null; }
+    } }, 'Создать ссылку');
+    sh.append(h('h3', null, opts && opts.friend ? 'Позвать ' + opts.friend : 'Создать партию'), h('div', { class: 'mut', style: { fontSize: '.85rem' } }, 'Ты играешь:'), pills, tcBox, go, area, st);
+  }, { onClose: () => { } });
+}
+function netJoin(prefill) {
+  sheet((sh, close) => {
+    let net = null, started = false, opp = '';
+    const box = netBox(false, 'Вставь ссылку друга'); box.value = prefill || '';
+    const st = h('div', { class: 'mut', style: { fontSize: '.85rem', marginTop: '8px', minHeight: '1.2em' } }), area = h('div');
+    const go = h('button', { class: 'btn pri', style: { width: '100%', marginTop: '10px' }, onclick: async () => {
+      if (net) return; go.textContent = 'Готовлю ответ…';
+      try {
+        net = new Net(); const code = await net.acceptOffer(box.value);
+        net.handler = m => { if (m.t === 'hi') { opp = m.name; net.send({ t: 'hi', name: S.name }); } else if (m.t === 'start' && !started) { started = true; close(); netLaunch(net, m.color, m.name || opp, m.tc); } };
+        go.remove(); area.append(h('div', { style: { marginTop: '10px', fontWeight: 700 } }, 'Отправь этот код другу'));
+        const ab = netBox(true); ab.value = '#a=' + code; ab.onclick = () => ab.select(); area.append(ab, h('button', { class: 'btn', style: { width: '100%', marginTop: '8px' }, onclick: () => netCopy('#a=' + code, 'Код скопирован') }, 'Копировать код'));
+        st.textContent = 'Жду, пока друг вставит код. Партия начнётся сама.';
+      } catch (e) { net = null; go.textContent = 'Принять приглашение'; st.textContent = 'Ссылка не подошла. Проверь, что скопировал её целиком.'; }
+    } }, 'Принять приглашение');
+    sh.append(h('h3', null, 'Присоединиться к партии'), box, go, area, st);
+  }, { onClose: () => { } });
+}
+
 /* ===== part 3: app shell, tabs, setup, profile, settings, openings, puzzles, TV nav ===== */
 function applySettings() {
   const r = document.documentElement, st = S.settings;
@@ -3096,6 +3259,8 @@ const App = {
       card('bot', 'Против бота', '30 ботов, от новичка до легенд', () => this.openSetup('bot')),
       card('two', 'Вдвоём', 'На одном устройстве, с часами', () => this.openSetup('pvp')),
       card('coach', 'Тренер', 'Подсказки, разбор ходов, отмена', () => this.openSetup('coach')),
+      card('two', 'По ссылке', 'Играй с другом онлайн', () => netMenu()),
+      card('profile', 'Друзья', 'Список и приглашения', () => friendsPage()),
       card('book', 'Дебюты', 'Учи теорию и проверяй себя', () => openingsPage()),
       card('puzzle', 'Задачи', 'Мат, вилка, связка, лучший ход', () => puzzlesPage())));
     w.append(h('h2', { class: 'sec' }, 'Тренировка'));
@@ -3104,7 +3269,7 @@ const App = {
     if (!S.games.length) { w.append(h('div', { class: 'glass cen mut', style: { padding: '26px 16px' } }, 'Здесь появятся сыгранные партии.', h('br'), 'Результат виден сразу: + победа, − поражение, = ничья.')); return; }
     const list = h('div', { class: 'glass list' });
     S.games.slice(0, 40).forEach(g => {
-      const opp = g.imported ? g.names[0] + ' — ' + g.names[1] : g.mode === 'pvp' ? 'Вдвоём на одном телефоне' : ((g.mode === 'coach' ? COACH().name : g.bot.name) + ' (' + g.bot.elo + ')');
+      const opp = (g.imported || g.mode === 'net') ? g.names[0] + ' — ' + g.names[1] : g.mode === 'pvp' ? 'Вдвоём на одном телефоне' : ((g.mode === 'coach' ? COACH().name : g.bot.name) + ' (' + g.bot.elo + ')');
       const reasons = { mate: 'Мат', stalemate: 'Пат', material: 'Ничья', fifty: 'Ничья', repetition: 'Ничья', resign: 'Сдача', agreed: 'Ничья', timeout: 'Время', 'timeout-draw': 'Время' };
       const sub = (g.tc ? tcLabel(g.tc) : 'Без времени') + ' · ' + Math.ceil(g.moves.length / 2) + ' ход. · ' + reasons[g.reason] + ' · ' + fmtDate(g.ts);
       list.append(h('button', { class: 'row', onclick: () => showReview(g) },
@@ -3177,7 +3342,7 @@ const App = {
   renderProfile(w) {
     w.append(h('h1', { class: 'ttl' }, 'Профиль'));
     const t = S.title ? titleBadge(S.title) : null;
-    const prof = h('div', { class: 'glass prof' }, avatar(S.name, 215, 84, S.title === 'gm'), h('div', { class: 'nm' }, S.name, t), h('button', { class: 'btn sm', onclick: () => this.rename() }, 'Изменить имя'));
+    const prof = h('div', { class: 'glass prof' }, h('button', { class: 'avbtn', 'aria-label': 'Сменить аватар', onclick: () => pickAvatar() }, avatar(S.name, 215, 84, S.title === 'gm'), h('span', { class: 'avedit' }, '✎')), h('div', { class: 'nm' }, S.name, t), h('button', { class: 'btn sm', onclick: () => this.rename() }, 'Изменить имя'));
     if (S.title) prof.append(h('div', { class: 'mut', style: { fontSize: '.85rem' } }, TITLES.find(x => x.id === S.title).name));
     w.append(prof);
     w.append(h('h2', { class: 'sec' }, 'Рейтинг (Эло)'));
@@ -3227,7 +3392,7 @@ const App = {
     w.append(tvRow, h('div', { class: 'glass list mt' }, tog('tv', 'Экономия ресурсов', 'lite', 'Без размытия стекла и фоновой анимации')));
     w.append(h('h2', { class: 'sec' }, 'Прочее'));
     const nav = (icon, t, s, fn) => h('button', { class: 'row', onclick: fn }, ico(icon), h('div', { class: 'grow' }, h('div', { class: 't' }, t), s ? h('div', { class: 's' }, s) : null), ico('chev', 'mut'));
-    w.append(h('div', { class: 'glass list' }, nav('info', 'Сохранение и перенос', 'Резервный код прогресса', () => this.backup()), nav('gift', 'Промокоды и прочее', 'Ввести промокод', () => this.promo()), nav('telegram', 'Поддержка', 'Связаться с автором', () => this.support()), nav('info', 'О приложении', 'Chess Glass 1.0', () => this.about()), nav('trash', 'Сбросить все данные', 'Удалить партии и рейтинг', () => confirmBox('Сбросить данные?', 'Все партии, рейтинг и настройки будут удалены.', 'Сбросить', () => { try { localStorage.removeItem(SKEY); } catch (e) { } S = DEF(); location.reload(); }, true))));
+    w.append(h('div', { class: 'glass list' }, nav('info', 'Сохранение и перенос', 'Резервный код прогресса', () => this.backup()), nav('gift', 'Промокоды и прочее', 'Ввести промокод', () => this.promo()), nav('telegram', 'Поддержка', 'Связаться с автором', () => this.support()), DONATE_URL ? nav('gift', 'Поддержать автора', 'Пожертвование на развитие сайта', () => { try { window.open(DONATE_URL, '_blank', 'noopener') || (location.href = DONATE_URL); } catch (e) { location.href = DONATE_URL; } }) : null, nav('info', 'О приложении', 'Chess Glass 1.0', () => this.about()), nav('trash', 'Сбросить все данные', 'Удалить партии и рейтинг', () => confirmBox('Сбросить данные?', 'Все партии, рейтинг и настройки будут удалены.', 'Сбросить', () => { try { localStorage.removeItem(SKEY); } catch (e) { } S = DEF(); location.reload(); }, true))));
   },
   backup() {
     sheet((sh, close) => {
@@ -3527,6 +3692,46 @@ function coordsPage() {
     wrap.append(top, bar, big, grid, ctl, go, h('div', { class: 'mut', style: { fontSize: '.8rem', marginTop: '10px', textAlign: 'center' } }, 'За 30 секунд нажимай на поле, которое назвали. Без подписей на доске — сложнее.'));
     buildGrid(); upd(); drawCtl();
   }, { onClose: () => { } });
+}
+// приглашение по ссылке
+(function () { try { if (/[#&]j=/.test(location.hash)) { const hs = location.hash; history.replaceState(null, '', location.pathname + location.search); setTimeout(() => netMenu(hs), 3200); } } catch (e) { } })();
+
+function pickAvatar() {
+  sheet((sh, close) => {
+    const file = h('input', { type: 'file', accept: 'image/*', style: { display: 'none' }, onchange: () => {
+      const f = file.files[0]; if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => {
+        const n = 160, cv = document.createElement('canvas'); cv.width = cv.height = n; const cx = cv.getContext('2d');
+        const sz = Math.min(img.width, img.height); cx.drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, n, n);
+        URL.revokeObjectURL(url); S.avatar = cv.toDataURL('image/jpeg', .82); save(); close(); toast('Аватар обновлён'); App.refresh();
+      };
+      img.onerror = () => toast('Не удалось открыть картинку'); img.src = url;
+    } });
+    sh.append(h('h3', null, 'Аватар'), file,
+      h('button', { class: 'btn pri', style: { width: '100%', marginTop: '10px' }, onclick: () => file.click() }, 'Выбрать из галереи'),
+      S.avatar ? h('button', { class: 'btn', style: { width: '100%', marginTop: '8px' }, onclick: () => { S.avatar = null; save(); close(); App.refresh(); } }, 'Убрать фото') : null,
+      h('div', { class: 'mut', style: { fontSize: '.8rem', marginTop: '10px' } }, 'Фото хранится только в твоём браузере и сжимается до маленького квадрата.'));
+  });
+}
+
+function friendsPage() {
+  page('Друзья', (body, P) => {
+    S.friends = S.friends || [];
+    const wrap = h('div', { class: 'wrap', style: { padding: '0 4px' } }); body.append(wrap);
+    const list = h('div', { class: 'glass list mt' });
+    const inp = h('input', { placeholder: 'Имя друга', maxlength: 20, style: { flex: 1, minWidth: 0, padding: '12px', borderRadius: '12px', border: 0, background: 'rgba(127,127,127,.14)', color: 'inherit', font: 'inherit' } });
+    const draw = () => {
+      list.innerHTML = '';
+      if (!S.friends.length) list.append(h('div', { class: 'cen mut', style: { padding: '22px 14px' } }, 'Друзей пока нет. Сыграй партию по ссылке и нажми «Добавить в друзья» в конце, либо добавь по имени ниже.'));
+      S.friends.forEach((f, i) => list.append(h('div', { class: 'row' }, avatar(f.name, (f.name.length * 47) % 360, 40), h('div', { class: 'grow' }, h('div', { class: 't' }, f.name), h('div', { class: 's' }, 'Счёт: ' + f.w + ' побед · ' + f.l + ' поражений · ' + f.d + ' ничьих')),
+        h('button', { class: 'btn sm pri', onclick: () => netHost({ friend: f.name }) }, 'Позвать'),
+        h('button', { class: 'iconbtn', 'aria-label': 'Удалить', onclick: () => confirmBox('Удалить из друзей?', f.name, 'Удалить', () => { S.friends.splice(i, 1); save(); draw(); }, true) }, '✕'))));
+    };
+    wrap.append(h('div', { class: 'mut', style: { fontSize: '.85rem', margin: '4px 2px' } }, 'Список хранится в твоём браузере. «Позвать» создаёт ссылку на партию, которую ты отправляешь другу в мессенджере.'), list,
+      h('div', { style: { display: 'flex', gap: '8px', marginTop: '12px' } }, inp, h('button', { class: 'btn pri', onclick: () => { const n = inp.value.trim(); if (!n) return; if (S.friends.some(f => f.name === n)) { toast('Уже в списке'); return; } S.friends.push({ name: n, w: 0, l: 0, d: 0 }); save(); inp.value = ''; draw(); } }, 'Добавить')));
+    draw();
+  });
 }
 
 App.init();
