@@ -260,12 +260,44 @@ html[data-theme=cc] .splash .bar{background:rgba(255,255,255,.35)}html[data-them
 .tbadge[data-tip]{cursor:help}
 #tip{position:fixed;z-index:300;pointer-events:none;background:#2b2a27;color:#fff;padding:7px 11px;border-radius:9px;font-size:.82rem;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #tip::before{content:'';position:absolute;top:-5px;left:var(--ax,20px);margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#2b2a27}
+
+.sq.pre{box-shadow:inset 0 0 0 100px rgba(230,70,70,.5)}
+.coachpick{display:flex;gap:8px}.cpick{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:16px;border:2px solid transparent;background:rgba(127,127,127,.12);color:inherit;font:inherit;cursor:pointer}
+.cpick b{font-size:.95rem}.cpick span{font-size:.7rem;opacity:.7}.cpick.on{border-color:#5d9948;background:rgba(93,153,72,.18)}
+
+.endsheet{font-size:1.1em}.endsheet .big{font-size:2.1rem}
+.endcnt{display:flex;justify-content:space-around;gap:6px;margin:14px 0 4px;padding:12px 4px;border-radius:14px;background:rgba(127,127,127,.12)}
+.ec{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;text-align:center;font-size:.72rem;font-weight:700;line-height:1.1}
+.ecn{display:flex;align-items:center;gap:6px;font-size:1.3rem}.ecn .cls{flex:none}
+.endsheet .bigbtn{padding:18px 12px;font-size:1.3rem}
+
+.pc{filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}html.lite .pc,html.tv .pc{filter:none}
+
+.endsheet{position:relative}.endx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(127,127,127,.18);color:inherit;font-size:1.2rem;font-weight:800;cursor:pointer;z-index:2}
+.brexp{margin-top:8px;font-size:.88rem;font-weight:500;line-height:1.35;text-align:left}.brexp p{margin:5px 0}
+
+.endsheet{max-height:calc(100vh - 20px);overflow:hidden;font-size:1em;padding:14px 16px}
+.endsheet .res{width:48px!important;height:48px!important;font-size:1.7rem!important;margin-bottom:2px!important}
+.endsheet .big{font-size:clamp(1.5rem,4.6vh,2rem);margin:2px 0}
+.endsheet .mt,.endsheet .mt2{margin-top:8px}
+.endcnt{margin:8px 0 2px;padding:8px 4px}.ecn{font-size:1.1rem}.ec{font-size:.68rem}
+.endsheet .coachend{padding:8px 10px;gap:10px}.endsheet .coachend .avatar{width:50px;height:50px}.endsheet .coachend div{font-size:.84rem}
+.endsheet .btns{gap:8px;margin-top:10px}.endsheet .btn{padding:10px 8px}
+.endsheet .bigbtn{padding:14px 10px;font-size:1.2rem}
+@media (max-height:640px){.endsheet .coachend .avatar{display:none}.endsheet .res{display:none}}
+@media (min-width:1000px){.endsheet{width:340px!important;max-width:340px!important;padding:12px 14px;font-size:.78rem}.endsheet .big{font-size:1.5rem}.endsheet .bigbtn{font-size:1rem;padding:11px 8px}.endsheet .btn{padding:8px 6px;font-size:.85rem}.endx{width:32px;height:32px;font-size:1rem}.endsheet .coachend .avatar{width:40px;height:40px}}
+@media (min-width:1000px){.endsheet .coachend div,.endsheet .coachend b{font-size:.78rem!important;line-height:1.25}.endsheet .mut{font-size:.7rem!important}}
+
+.cgrid{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:min(92vw,56vh,480px);margin:8px auto;aspect-ratio:1;border-radius:6px;overflow:hidden}
+.cs{position:relative;cursor:pointer}.cs.lt{background:var(--lt)}.cs.dk{background:var(--dk)}.cs.ok{background:#6fcf6f!important}.cs.bad{background:#e55!important}
+.cs i{position:absolute;font-style:normal;font-weight:700;font-size:min(2.6vw,12px);opacity:.75;color:var(--dk)}.cs.dk i{color:var(--lt)}.cr{top:2px;left:3px}.cf{bottom:1px;right:3px}
+.cbig{font-size:3.2rem;font-weight:900;text-align:center;margin:8px 0;letter-spacing:.05em}.cinfo{display:flex;justify-content:space-between;padding:4px 2px;font-size:.95rem}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gpw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d1e6"/></linearGradient>
-<linearGradient id="gpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6280"/><stop offset="1" stop-color="#1b1f2e"/></linearGradient>
+<linearGradient id="gpw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d99b9"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".6" stop-color="#e2e7f4"/><stop offset="1" stop-color="#8f9bbc"/></linearGradient>
+<linearGradient id="gpb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0d15"/><stop offset=".28" stop-color="#78809f"/><stop offset=".6" stop-color="#2b3048"/><stop offset="1" stop-color="#06070c"/></linearGradient>
 <symbol id="pcP" viewBox="0 0 100 100"><g style="fill:var(--fl)" stroke="var(--st)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="27" r="11.5"/><rect x="37" y="39" width="26" height="6" rx="3"/><path d="M42 45c0 12-5 20-10 33h36c-5-13-10-21-10-33z"/><rect x="24" y="78" width="52" height="9" rx="4"/><rect x="20" y="85" width="60" height="7" rx="3.5"/></g></symbol>
 <symbol id="pcR" viewBox="0 0 100 100"><g style="fill:var(--fl)" stroke="var(--st)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M28 20h11v8h5v-8h12v8h5v-8h11v21H28z"/><path d="M33 41h34l-3 7v24h6v6H30v-6h6V48z"/><rect x="24" y="78" width="52" height="9" rx="4"/><rect x="20" y="85" width="60" height="7" rx="3.5"/></g></symbol>
 <symbol id="pcB" viewBox="0 0 100 100"><g style="fill:var(--fl)" stroke="var(--st)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 17c10 7 18 17 18 28 0 7-5 12-11 14 3 4 5 10 5 19H38c0-9 2-15 5-19-6-2-11-7-11-14 0-11 8-21 18-28z"/><circle cx="50" cy="12" r="5"/><rect x="35" y="56" width="30" height="6" rx="3"/><rect x="24" y="78" width="52" height="9" rx="4"/><rect x="20" y="85" width="60" height="7" rx="3.5"/><path d="M50 27v14M43.500 34h13" stroke="var(--st)" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></symbol>
@@ -1620,21 +1652,23 @@ function faceSVG(sp, hue) {
   const sk = sp.skin || '#f1c9a5', sh = shade(sk, -0.14), hr = sp.hair || '#3a2a20', hd = shade(hr, -0.25);
   const cloth = sp.cloth || `hsl(${(hue + 40) % 360} 55% 42%)`;
   let s = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fb${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 62%)"/><stop offset="1" stop-color="hsl(${(hue + 30) % 360} 65% 36%)"/></linearGradient></defs>`;
+  const gid = 'sk' + sk.slice(1) + hue;
+  s += `<defs><radialGradient id="${gid}" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="${shade(sk, .22)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, -.22)}"/></radialGradient><radialGradient id="ir${gid}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${sp.eye || '#6b4a2b'}"/><stop offset="1" stop-color="#150d08"/></radialGradient><linearGradient id="cl${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(sp.cloth || '#2f4a7a', .12)}"/><stop offset="1" stop-color="${shade(sp.cloth || '#2f4a7a', -.25)}"/></linearGradient></defs>`;
   s += `<rect width="100" height="100" fill="url(#fb${hue})"/>`;
   // shoulders
-  s += `<path d="M8 100c2-17 16-25 42-25s40 8 42 25z" fill="${cloth}"/>`;
+  s += `<path d="M8 100c2-17 16-25 42-25s40 8 42 25z" fill="url(#cl${gid})"/><path d="M30 80q20 8 40 0" stroke="#fff" stroke-width="1.5" opacity=".12" fill="none"/>`;
   if (sp.tie) s += `<path d="M50 78l-5-4h10zM50 78l-4 20h8z" fill="${sp.tie}"/>`; else s += `<path d="M40 76q10 9 20 0l-3 -3q-7 5 -14 0z" fill="${shade(cloth, .25)}"/>`;
-  s += `<rect x="43" y="64" width="14" height="14" rx="5" fill="${sh}"/>`;
+  s += `<rect x="43" y="64" width="14" height="14" rx="5" fill="${sh}"/><path d="M43 70q7 6 14 0v-6H43z" fill="#000" opacity=".18"/>`;
   const long = sp.style === 'long' || sp.style === 'ponytail' || sp.style === 'wave';
   // back hair
   if (long) s += `<path d="M22 50c-4-30 14-40 28-40s32 10 28 40c0 14 4 22 2 28-6 2-12-2-14-8H34c-2 6-8 10-14 8-2-6 2-14 2-28z" fill="${hd}"/>`;
   if (sp.style === 'bun') s += `<circle cx="50" cy="12" r="9" fill="${hd}"/>`;
   if (sp.style === 'ponytail') s += `<path d="M74 34q14 6 10 26q-4-10-12-14z" fill="${hd}"/>`;
   // ears
-  s += `<ellipse cx="25" cy="52" rx="4.5" ry="6.5" fill="${sk}"/><ellipse cx="75" cy="52" rx="4.5" ry="6.5" fill="${sk}"/>`;
+  s += `<ellipse cx="25" cy="52" rx="4.5" ry="6.5" fill="${sk}"/><ellipse cx="75" cy="52" rx="4.5" ry="6.5" fill="${sk}"/><ellipse cx="25.5" cy="52.5" rx="2" ry="3.6" fill="${sh}" opacity=".55"/><ellipse cx="74.5" cy="52.5" rx="2" ry="3.6" fill="${sh}" opacity=".55"/>`;
   // head
   const w = sp.wide ? 27 : 25;
-  s += `<path d="M${50 - w} 46c0-20 10-30 ${w}-30s${w} 10 ${w} 30c0 20-8 33-${w} 33s-${w}-13-${w}-33z" fill="${sk}"/>`;
+  s += `<path d="M${50 - w} 46c0-20 10-30 ${w}-30s${w} 10 ${w} 30c0 20-8 33-${w} 33s-${w}-13-${w}-33z" fill="url(#${gid})"/>`;
   s += `<path d="M${50 - w + 3} 58c2 14 10 21 ${w - 3} 21" fill="none" stroke="${sh}" stroke-width="2" opacity=".35"/>`;
   // beard (under mouth)
   const bc = sp.beardc || hd;
@@ -1656,6 +1690,9 @@ function faceSVG(sp, hue) {
     rec: `<path d="M27 40c0-14 10-22 23-22s23 8 23 22c-2-5-5-8-8-9-9 3-21 3-30 0-3 1-6 4-8 9z" fill="${hr}"/><path d="M24 50c-2-8 0-14 2-16-1 8 0 12 1 16zM76 50c2-8 0-14-2-16 1 8 0 12-1 16z" fill="${hr}"/>`,
   };
   s += H[sp.style || 'short'];
+  if (sp.style !== 'bald' && sp.style !== 'cap') s += `<g fill="none" stroke-linecap="round"><path d="M34 26q14-8 30-2" stroke="#fff" stroke-width="3" opacity=".22"/><path d="M30 34q5-9 14-12M58 20q9 2 14 10" stroke="${hd}" stroke-width="1.4" opacity=".5"/></g>`;
+  if (sp.style === 'cap') s += `<path d="M32 26q16-9 34-2" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/>`;
+  s += `<ellipse cx="50" cy="34" rx="14" ry="5" fill="#fff" opacity=".08"/>`;
   // eyes
   const ey = 52, ex = 15;
   const hp = sp.mood === 'happy', sd = sp.mood === 'sad';
@@ -1665,16 +1702,17 @@ function faceSVG(sp, hue) {
   if (hp) s += `<g fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"><path d="M${50 - ex - 5} ${ey + 2}q5-8 10 0"/><path d="M${50 + ex - 5} ${ey + 2}q5-8 10 0"/></g>`;
   else {
   s += `<ellipse cx="${50 - ex}" cy="${ey}" rx="5" ry="${sp.mood === 'calm' ? 3.6 : 4.6}" fill="#fff"/><ellipse cx="${50 + ex}" cy="${ey}" rx="5" ry="${sp.mood === 'calm' ? 3.6 : 4.6}" fill="#fff"/>`;
-  s += `<circle cx="${50 - ex + .6}" cy="${ey + .4}" r="2.8" fill="${sp.eye || '#2b2118'}"/><circle cx="${50 + ex + .6}" cy="${ey + .4}" r="2.8" fill="${sp.eye || '#2b2118'}"/>`;
+  s += `<circle cx="${50 - ex + .6}" cy="${ey + .4}" r="3.3" fill="url(#ir${gid})"/><circle cx="${50 + ex + .6}" cy="${ey + .4}" r="3.3" fill="url(#ir${gid})"/><circle cx="${50 - ex + .6}" cy="${ey + .4}" r="1.3" fill="#05030a"/><circle cx="${50 + ex + .6}" cy="${ey + .4}" r="1.3" fill="#05030a"/>`;
+  s += `<g fill="none" stroke="${sh}" stroke-width="1.6" stroke-linecap="round"><path d="M${50 - ex - 6} ${ey - 3}q6-5 12 0"/><path d="M${50 + ex - 6} ${ey - 3}q6-5 12 0"/></g><g fill="none" stroke="${sh}" stroke-width="1.1" opacity=".6"><path d="M${50 - ex - 5} ${ey + 6}q5 2.500 10 0"/><path d="M${50 + ex - 5} ${ey + 6}q5 2.500 10 0"/></g>`;
   s += `<circle cx="${50 - ex + 1.5}" cy="${ey - .8}" r=".9" fill="#fff"/><circle cx="${50 + ex + 1.5}" cy="${ey - .8}" r=".9" fill="#fff"/>`;
   }
   if (sp.f) s += `<g stroke="#2b2118" stroke-width="1.6" stroke-linecap="round"><path d="M${50 - ex - 5} ${ey - 2}l-2-2M${50 + ex + 5} ${ey - 2}l2-2"/></g>`;
   // nose
-  s += `<path d="M50 56q-4 8 -1 9q3 1 4 -1" fill="none" stroke="${sh}" stroke-width="2" stroke-linecap="round"/>`;
+  s += `<path d="M50 54q-1 8-3 11" fill="none" stroke="${sh}" stroke-width="1.6" opacity=".5" stroke-linecap="round"/><path d="M45 65q5 3.500 10 0" fill="none" stroke="${sh}" stroke-width="2" stroke-linecap="round"/><ellipse cx="46.500" cy="65" rx="1.300" ry=".9" fill="#000" opacity=".35"/><ellipse cx="53.500" cy="65" rx="1.300" ry=".9" fill="#000" opacity=".35"/><path d="M51.500 56q1 6 0 8" stroke="#fff" stroke-width="1.6" opacity=".25" fill="none" stroke-linecap="round"/>`;
   // mouth
   const my = 70;
   const mouths = {
-    smile: `<path d="M41 ${my}q9 9 18 0" fill="#fff" stroke="#8a3b3b" stroke-width="2" stroke-linejoin="round"/>`,
+    smile: `<path d="M41 ${my}q9 8 18 0" fill="none" stroke="#8a3b3b" stroke-width="2.6" stroke-linecap="round"/>`,
     grin: `<path d="M39 ${my - 1}q11 13 22 0z" fill="#fff" stroke="#8a3b3b" stroke-width="2" stroke-linejoin="round"/>`,
     smirk: `<path d="M42 ${my + 1}q8 3 16 -3" fill="none" stroke="#8a3b3b" stroke-width="2.4" stroke-linecap="round"/>`,
     happy: `<path d="M38 ${my - 2}q12 16 24 0z" fill="#fff" stroke="#8a3b3b" stroke-width="2" stroke-linejoin="round"/><path d="M44 ${my + 4}q6 4 12 0" fill="#e86a7a" stroke="none"/>`,
@@ -1682,6 +1720,7 @@ function faceSVG(sp, hue) {
     calm: `<path d="M43 ${my + 1}q7 2 14 0" fill="none" stroke="#8a3b3b" stroke-width="2.4" stroke-linecap="round"/>`,
     stern: `<path d="M43 ${my + 2}h14" fill="none" stroke="#8a3b3b" stroke-width="2.6" stroke-linecap="round"/>`,
   };
+  s += `<ellipse cx="31" cy="62" rx="6" ry="4" fill="#e0707a" opacity=".14"/><ellipse cx="69" cy="62" rx="6" ry="4" fill="#e0707a" opacity=".14"/>`;
   s += mouths[sp.mood || 'smile'];
   if (sp.beard === 'mus') s += `<path d="M38 ${my - 3}q6-5 12-1q6-4 12 1q-6 5-12 1q-6 4-12-1z" fill="${bc}"/>`;
   if (sd) s += `<path d="M${50 - ex - 3} ${ey + 6}q-2 6 0 8q3-2 0-8z" fill="#7fd0ff"/>`;
@@ -1702,7 +1741,9 @@ const SKINS = ['#f6d3b3', '#efc29b', '#e0a97d', '#c68a5c', '#a56b43', '#7b4a2d']
 const HAIRS = ['#2a1d16', '#4a3022', '#6b4a2b', '#b8803a', '#d8b46a', '#9a3b1e', '#161616', '#8e8e94'];
 // specs by bot id: n=tier letter + index
 const FACES = {
-  coach: { skin: SKINS[1], hair: '#8e8e94', style: 'rec', mood: 'smile', glasses: 'gold', cloth: '#2f6a4f', tie: '#d8b04a' },
+  coach: { skin: SKINS[1], hair: '#b4b4bc', style: 'side', mood: 'smile', glasses: 'gold', cloth: '#2f6a4f', tie: '#d8b04a' },
+  coach2: { skin: SKINS[0], hair: HAIRS[3], style: 'cap', mood: 'grin', cap: '#7b4ae0', cloth: '#1c1f2b', beard: 'stub' },
+  coach3: { skin: SKINS[0], hair: HAIRS[4], style: 'side', mood: 'calm', cloth: '#1c2a4a', tie: '#c9ced8', beard: 'stub' },
   n0: { skin: SKINS[0], hair: HAIRS[1], style: 'short', mood: 'grin', cap: '#d94f4f' },
   n1: { skin: SKINS[1], hair: HAIRS[3], style: 'ponytail', mood: 'smile', f: 1 },
   n2: { skin: SKINS[3], hair: HAIRS[0], style: 'curly', mood: 'grin' },
@@ -1735,7 +1776,7 @@ const FACES = {
   g4: { skin: SKINS[0], hair: HAIRS[2], style: 'crop', mood: 'smile', beard: 'stub', cloth: '#2a2f45', tie: '#4a6bd6' },
 };
 function botFace(id, size, ring, mood) {
-  const bot = id === 'coach' ? { hue: 210 } : botById(id), sp = FACES[id] || { skin: SKINS[1], hair: HAIRS[1], style: 'short' };
+  const bot = id.startsWith('coach') ? { hue: id === 'coach2' ? 265 : id === 'coach3' ? 200 : 210 } : botById(id), sp = FACES[id] || { skin: SKINS[1], hair: HAIRS[1], style: 'short' };
   return h('div', { class: 'avatar face' + (ring ? ' ring' : ''), style: { width: size + 'px', height: size + 'px' }, html: faceSVG(mood ? Object.assign({}, sp, { mood: mood }) : sp, bot.hue) });
 }
 
@@ -1957,10 +1998,12 @@ const TIERS = [
 const RANKS = { n2: 'y3', n3: 'y3', n4: 'y2', l0: 'y2', l1: 'y1', l3: 'a3', l4: 'a3', z0: 'a2', z1: 'a2', z2: 'a1', z3: 'y1', z4: 'a1', p0: 'a1', p1: 'kms', p2: 'kms', p3: 'kms', p4: 'kms', m0: 'fm', m1: 'fm', m2: 'im', m3: 'im', m4: 'gm' };
 const BOTS = [];
 TIERS.forEach(t => t.bots.forEach((b, i) => BOTS.push({ id: t.id + i, tier: t.id, tierName: t.name, name: b[0], elo: b[1], country: BOT_COUNTRY[t.id + i] || '', title: b[2] || RANKS[t.id + i] || '', hue: t.hue + i * 9, legend: t.id === 'g' })));
+const COACHES = [{ id: 'coach', name: 'Тренер', tag: 'Классический: спокойный наставник' }, { id: 'coach2', name: 'Макс', tag: 'Стример: бодрый и шутливый' }, { id: 'coach3', name: 'Олаф', tag: 'Чемпион: сдержанный и точный' }];
+const COACH = () => COACHES.find(c => c.id === S.coachId) || COACHES[0];
 const botById = id => BOTS.find(b => b.id === id) || BOTS[0];
 function initials(n) { const p = n.split(' '); return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : n.slice(0, 2)).toUpperCase(); }
 function avatar(name, hue, size, ring) {
-  if (name === 'Тренер') return botFace('coach', size, ring);
+  const cc = COACHES.find(c => c.name === name); if (cc) return botFace(cc.id, size, ring);
   const bb = BOTS.find(x => x.name === name); if (bb) return botFace(bb.id, size, ring);
   return h('div', { class: 'avatar' + (ring ? ' ring' : ''), style: { width: size + 'px', height: size + 'px', fontSize: Math.round(size * 0.38) + 'px', background: `linear-gradient(135deg,hsl(${hue} 70% 58%),hsl(${(hue + 40) % 360} 70% 38%))` } }, initials(name));
 }
@@ -2271,6 +2314,8 @@ function coachText(cls, bestSan) {
     inacc: [`Неточность. Сильнее было ${bestSan}.`], mistake: [`Ошибка. Лучше было ${bestSan}.`], blunder: [`Зевок! Нужно было ${bestSan}.`],
     great: ['Сильный ход, единственный верный!'], brilliant: ['Блестяще!'], miss: [`Упущена возможность. Сильнее было ${bestSan}.`],
   }[cls] || ['Ход сделан.'];
+  const st = { coach2: { best: ['Ого, лучший ход! Красавчик!', 'Бам! Это топ-ход!'], excellent: ['Огонь, почти идеал!'], good: ['Норм ход, поехали дальше!'], great: ['Вау, единственный верный! Респект!'], brilliant: ['ЖЕСТЬ! Бриллиант, это шикарно!'] }, coach3: { best: ['Лучший ход.', 'Точно.'], excellent: ['Хороший, почти лучший.'], good: ['Приемлемо.'], great: ['Единственный верный ход.'], brilliant: ['Редкая находка. Браво.'] } }[COACH().id];
+  if (st && st[cls]) return st[cls][Math.floor(Math.random() * st[cls].length)];
   return t[Math.floor(Math.random() * t.length)];
 }
 
@@ -2278,7 +2323,7 @@ function coachText(cls, bestSan) {
 class GameUI {
   constructor(o) {
     this.o = o; this.mode = o.mode; this.bot = o.bot || null; this.tc = o.tc || null; this.my = o.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : (o.color || 'w');
-    this.g = new C.Game(o.fen); this.over = false; this.hints = 0; this.undone = 0; this.token = 0; this.busy = false; this.sel = -1; this.moveCache = null;
+    this.g = new C.Game(o.fen); this.preQ = []; this.over = false; this.hints = 0; this.undone = 0; this.token = 0; this.busy = false; this.sel = -1; this.moveCache = null;
     this.clock = this.tc ? [this.tc.base * 1000, this.tc.base * 1000] : null; this.running = false; this.lastTick = 0; this.thinking = false; this.pre = null; this.prePromise = null; this.firstMoves = [false, false];
     this.rated = this.mode === 'bot' && !!this.tc;
     if (o.resume) {
@@ -2295,12 +2340,12 @@ class GameUI {
     const flipDef = this.mode === 'pvp' ? false : this.my === 'b';
     this.board = new Board({ onTap: (s, d) => this.tap(s, d), onDrop: (a, b) => this.drop(a, b), canDrag: s => this.canMovePiece(s) });
     this.board.setFlip(flipDef);
-    const title = this.mode === 'pvp' ? 'Вдвоём на одном телефоне' : (this.mode === 'coach' ? 'Тренер' : 'Против ' + this.bot.name);
+    const title = this.mode === 'pvp' ? 'Вдвоём на одном телефоне' : (this.mode === 'coach' ? COACH().name : 'Против ' + this.bot.name);
     this.elTitle = h('div', { class: 'gt' }, title, this.tc ? h('div', { class: 'mut', style: { fontSize: '.75rem', fontWeight: 500 } }, tcLabel(this.tc)) : null);
     root.append(h('div', { class: 'gtop' }, h('button', { class: 'iconbtn', onclick: () => this.exit(), 'aria-label': 'Назад' }, ico('back')), this.elTitle,
       h('button', { class: 'iconbtn', onclick: () => this.board.setFlip(!this.board.flip) || this.updPanels(), 'aria-label': 'Перевернуть' }, ico('flip'))));
     this.pTop = this.panel(); this.pBot = this.panel();
-    this.coachBox = h('div', { class: 'coachbox glass', style: { display: this.mode === 'coach' ? 'flex' : 'none' } }, avatar('Тренер', 210, 34), h('div', { class: 'grow', style: { flex: 1 } }, 'Привет! Я твой тренер. Играй, а я буду подсказывать и разбирать ходы.'));
+    this.coachBox = h('div', { class: 'coachbox glass', style: { display: this.mode === 'coach' ? 'flex' : 'none' } }, avatar(COACH().name, 210, 34), h('div', { class: 'grow', style: { flex: 1 } }, 'Привет! Я твой тренер. Играй, а я буду подсказывать и разбирать ходы.'));
     this.mv = h('div', { class: 'mv' });
     const canHelp = this.mode !== 'pvp';
     this.btnHint = this.abtn('bulb', 'Подсказка', () => this.hint(), !canHelp);
@@ -2326,7 +2371,7 @@ class GameUI {
   info(color) {
     if (this.mode === 'pvp') return { name: color === 'w' ? 'Белые' : 'Чёрные', sub: '', hue: color === 'w' ? 210 : 260, title: '' };
     if (color === this.my) return { name: S.name, sub: String(S.ratings[tcCat(this.tc) || 'rapid']), hue: 215, title: S.title };
-    if (this.mode === 'coach') return { name: 'Тренер', sub: String(this.bot.elo), hue: 210, title: '' };
+    if (this.mode === 'coach') return { name: COACH().name, sub: String(this.bot.elo), hue: 210, title: '' };
     return { name: this.bot.name, sub: String(this.bot.elo), hue: this.bot.hue, title: this.bot.title, country: this.bot.country };
   }
   botTalk(ev, prob) {
@@ -2395,7 +2440,25 @@ class GameUI {
     this.updClocks();
   }
   isMyTurn() { return this.mode === 'pvp' || (this.g.pos.side > 0 ? 'w' : 'b') === this.my; }
+  preOn() { return !this.over && this.mode !== 'pvp' && !this.isMyTurn(); }
+  vboard() { const v = Array.from(this.g.pos.b); for (const q of (this.preQ || [])) { v[q.b] = v[q.a]; v[q.a] = 0; } return v; }
+  isMine(s) { const p = this.vboard()[s]; return !!p && (p > 0) === (this.my === 'w'); }
+  drawPre() { this.board.sqEls.forEach(e => e && e.classList.remove('pre')); for (const q of (this.preQ || [])) { this.board.sqEls[q.a].classList.add('pre'); this.board.sqEls[q.b].classList.add('pre'); } }
+  addPre(a, b) { this.preQ = this.preQ || []; if (this.preQ.length >= 10) { toast('Максимум 10 премувов'); return; } this.preQ.push({ a, b }); this.drawPre(); }
+  clearPre() { this.preQ = []; this.drawPre(); }
+  preTap(s) {
+    if (this.sel >= 0 && s !== this.sel && !this.isMine(s)) { this.addPre(this.sel, s); this.sel = -1; this.board.select(-1); return; }
+    if (this.isMine(s) && s !== this.sel) { this.sel = s; this.board.select(s, []); return; }
+    this.sel = -1; this.board.select(-1); this.clearPre();
+  }
+  runPre() {
+    const q = (this.preQ || []).shift(); if (!q) return; this.drawPre();
+    const mv = (this.legalMap()[q.a] || []).filter(m => ((m >> 7) & 127) === q.b);
+    if (!mv.length) { this.clearPre(); return; }
+    setTimeout(() => { if (!this.over && this.isMyTurn() && !this.thinking) this.doUserMove(mv.length > 1 ? [mv.find(m => ((m >> 14) & 7) === 5) || mv[0]] : mv); else this.clearPre(); }, 140);
+  }
   canMovePiece(s) {
+    if (this.preOn()) return this.isMine(s);
     if (this.over || this.thinking || !this.isMyTurn()) return false;
     const p = this.g.pos.b[s]; return p && (p > 0) === (this.g.pos.side > 0);
   }
@@ -2407,6 +2470,7 @@ class GameUI {
     return this.moveCache.map;
   }
   tap(s, fromDrag) {
+    if (this.preOn()) { SFXUnlock(); this.preTap(s); return; }
     if (this.over || this.thinking || !this.isMyTurn()) return;
     SFXUnlock();
     const pos = this.g.pos, map = this.legalMap(), p = pos.b[s];
@@ -2420,6 +2484,7 @@ class GameUI {
     } else { this.sel = -1; this.board.select(-1); }
   }
   drop(a, b) {
+    if (this.preOn()) { if (a !== b && !this.isMine(b)) this.addPre(a, b); return false; }
     const mv = (this.legalMap()[a] || []).filter(m => ((m >> 7) & 127) === b);
     if (!mv.length) { this.sel = -1; this.board.select(-1); return false; }
     this.doUserMove(mv, true); return true;
@@ -2478,7 +2543,7 @@ class GameUI {
     if (this.mode === 'pvp') return;
     const turn = this.g.pos.side > 0 ? 'w' : 'b';
     if (turn !== this.my) this.botMove();
-    else if (this.mode === 'coach') this.preAnalyse();
+    else { if (this.mode === 'coach') this.preAnalyse(); this.runPre(); }
   }
   preAnalyse() {
     const tok = ++this.token, a = gameArgs(this.g); this.pre = null;
@@ -2524,15 +2589,18 @@ class GameUI {
     const box = this.coachBox.lastChild; box.innerHTML = '';
     box.append(h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800 } }, clsIcon(cls), CLS[cls][1] + (extra ? ' · ' + extra : '')), h('div', { style: { marginTop: '3px' } }, text));
   }
-  setCoachFace(mood) { this.coachBox.firstChild.replaceWith(botFace('coach', 34, false, mood)); }
+  setCoachFace(mood) { this.coachBox.firstChild.replaceWith(botFace(COACH().id, 34, false, mood)); }
   coachEnd(outcome, reason) {
     const stale = reason === 'stalemate';
     let mood = null, txt;
+    const vo = COACH().id;
     if (this.mode === 'pvp') { txt = 'Партия окончена. Разберите её в отчёте: я покажу лучшие и худшие ходы.'; }
     else if (stale) { mood = 'sad'; txt = 'Пат… Так обидно! Победа была так близко. В следующий раз будь внимательнее!'; }
     else if (outcome === 'w') { mood = 'happy'; txt = reason === 'mate' ? 'Мат! Ты победил, я так рад! Отличная партия!' : reason === 'resign' ? 'Соперник сдался, победа твоя! Поздравляю!' : reason === 'timeout' ? 'У соперника вышло время, победа за тобой!' : 'Ты победил! Я так рад! Отличная партия!'; }
     else if (outcome === 'l') { mood = 'sad'; txt = reason === 'mate' ? 'Мат… Не расстраивайся, давай разберём ошибки в отчёте.' : reason === 'resign' ? 'Ты сдался… Бывает. Посмотрим, где можно было играть лучше.' : reason === 'timeout' ? 'Время вышло… Следи за часами! Разберём партию в отчёте.' : 'Эх, проигрыш… Не расстраивайся, разберём ошибки в отчёте.'; }
     else { txt = 'Ничья — тоже неплохо! Можем сыграть ещё.'; }
+    if (vo === 'coach2' && this.mode !== 'pvp') txt = mood === 'happy' ? 'ДА! Победа! Ты просто машина, это было круто!' : mood === 'sad' ? 'Эх, не вышло! Но ничего, реванш и разбор — и в следующий раз заберём!' : 'Ничья! Ну такое, но можно ещё сыграть!';
+    if (vo === 'coach3' && this.mode !== 'pvp') txt = mood === 'happy' ? 'Победа заслуженная. Хорошая партия.' : mood === 'sad' ? 'Поражение. Разберём ошибки, это полезно.' : 'Ничья. Справедливый итог.';
     try { this.setCoachFace(mood); this.say(txt); } catch (e) { }
     return { mood, txt };
   }
@@ -2560,7 +2628,7 @@ class GameUI {
       this.setCoachFace(cls === 'blunder' || cls === 'mistake' ? 'sad' : cls === 'brilliant' ? 'happy' : null);
     })();
   }
-  undo() {
+  undo() { this.clearPre();
     this.botTalk('undo', .7);
     if (this.over || this.thinking || this.mode === 'pvp') return;
     if (!this.g.moves.length) return;
@@ -2649,15 +2717,29 @@ class GameUI {
     sheet((sh, close) => {
       sh.append(h('div', { class: 'cen' }, h('div', { class: 'res ' + rec.outcome, style: { margin: '0 auto 6px', width: '64px', height: '64px', fontSize: '2.2rem' } }, rec.outcome === 'w' ? '+' : rec.outcome === 'l' ? '−' : '='),
         h('div', { class: 'big' }, big), h('div', { class: 'mut' }, reasons[rec.reason] + (rec.reason === 'stalemate' ? ' — король в безопасности, но ходов нет' : ''))));
+      if (this.mode !== 'pvp') {
+        const cnt = h('div', { class: 'endcnt' }, h('div', { class: 'mut', style: { fontSize: '.85rem' } }, 'Анализ партии…'));
+        sh.append(cnt);
+        const fill = () => {
+          const c = ((rec.sum || {})[rec.my] || {}).c || {}, acc = ((rec.sum || {})[rec.my] || {}).acc;
+          const order = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'miss', 'blunder'];
+          const pick = order.filter(k => c[k]).slice(0, 4);
+          cnt.innerHTML = ''; if (!pick.length) { cnt.remove(); return; }
+          pick.forEach(k => cnt.append(h('div', { class: 'ec' }, h('div', { class: 'ecn' }, clsIcon(k, true), h('b', null, String(c[k]))), h('span', null, CLS[k][1]))));
+          if (acc != null && pick.length) cnt.append(h('div', { class: 'ec' }, h('div', { class: 'ecn' }, h('b', null, acc + '%')), h('span', null, 'Точность')));
+        };
+        if (rec.sum) fill(); else analyzeGame(rec).then(fill).catch(() => { cnt.remove(); });
+      }
       const ce = this.coachEnd(rec.outcome, rec.reason);
-      if (ce) sh.append(h('div', { class: 'coachend glass mt' }, botFace('coach', 64, false, ce.mood), h('div', { class: 'grow' }, h('b', null, 'Тренер'), h('div', { style: { fontSize: '.88rem' } }, ce.txt))));
+      if (ce) sh.append(h('div', { class: 'coachend glass mt' }, botFace(COACH().id, 64, false, ce.mood), h('div', { class: 'grow' }, h('b', null, COACH().name), h('div', { style: { fontSize: '.88rem' } }, ce.txt))));
       if (rec.rated) sh.append(h('div', { class: 'cen mt' }, h('b', null, CAT_NAME[rec.cat] + ': ' + before + ' → ' + after + '  '), h('span', { class: 'delta ' + (rec.delta >= 0 ? 'p' : 'm') }, (rec.delta >= 0 ? '+' : '') + rec.delta)));
       else sh.append(h('div', { class: 'cen mt mut', style: { fontSize: '.85rem' } }, this.mode === 'pvp' ? 'Игра вдвоём без рейтинга' : (!this.tc ? 'Партия без времени: рейтинг не меняется' : 'Подсказки или отмена хода: партия без рейтинга')));
       sh.append(h('div', { class: 'btns' },
-        h('button', { class: 'btn pri', onclick: () => { close(); this.leave(); showReview(rec, true); } }, 'Отчёт партии'),
+        h('button', { class: 'btn pri bigbtn', style: { gridColumn: '1 / -1' }, onclick: () => { close(); this.leave(); showReview(rec, true); } }, 'Отчёт о партии'),
         h('button', { class: 'btn', onclick: () => { close(); this.leave(); App.rematch(this.o); } }, 'Реванш'),
         h('button', { class: 'btn', onclick: () => { close(); this.leave(); App.openSetup(this.mode); } }, 'Новая партия'),
-        h('button', { class: 'btn', onclick: () => { close(); } }, 'Смотреть доску')));
+        ));
+      sh.append(h('button', { class: 'endx', 'aria-label': 'Закрыть', onclick: () => close() }, '✕'));
     }, { mid: true, cls: 'endsheet', onClose: () => { } });
   }
   exit() {
@@ -2737,7 +2819,7 @@ function showReview(rec, auto) {
   const sumBox = h('div'), listBox = h('div', { class: 'glass list mt' });
   const pbar = h('div', { class: 'evbar mt', style: { display: 'none' } }, h('i', { style: { width: '0%', background: 'var(--ac)' } }));
   const btnAna = h('button', { class: 'btn pri mt', style: { width: '100%' }, onclick: () => runAna() }, 'Проанализировать партию');
-  const names = rec.mode === 'pvp' ? ['Белые', 'Чёрные'] : (rec.my === 'w' ? [S.name, rec.bot ? rec.bot.name : 'Тренер'] : [rec.bot ? rec.bot.name : 'Тренер', S.name]);
+  const names = pgnNames(rec);
   const posAt = i => new C.Pos().load(fens[i]);
   function evalAt(i) { // white POV cp after ply i
     if (!rec.ana) return null;
@@ -2816,13 +2898,108 @@ function showReview(rec, auto) {
   const nav = h('div', { class: 'fl', style: { justifyContent: 'center', gap: '12px' } },
     ...[['first', () => show(0)], ['prev', () => show(ply - 1)], ['next', () => show(ply + 1, true)], ['last', () => show(rec.moves.length)]].map(([i, f]) => h('button', { class: 'iconbtn', onclick: f }, ico(i))));
   const top = h('div', { class: 'gtop' }, h('button', { class: 'iconbtn', onclick: close }, ico('back')), h('div', { class: 'gt' }, 'Отчёт партии', h('div', { class: 'mut', style: { fontSize: '.75rem', fontWeight: 500 } }, names[0] + ' — ' + names[1] + ' · ' + resTxt)),
-    h('button', { class: 'iconbtn', onclick: () => board.setFlip(!board.flip) }, ico('flip')));
+    h('button', { class: 'iconbtn', style: { fontSize: '.72rem', fontWeight: 800 }, onclick: () => pgnExportSheet([rec], 'Экспорт партии в PGN'), 'aria-label': 'PGN' }, 'PGN'), h('button', { class: 'iconbtn', onclick: () => board.setFlip(!board.flip) }, ico('flip')));
   const scroll = h('div', { style: { flex: 1, overflowY: 'auto', scrollbarWidth: 'none', padding: '0 0 20px' } },
     h('div', { class: 'wrap' }, h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, board.root, ev, info, nav, graph, btnAna, pbar, sumBox, listBox)));
   root.append(top, scroll);
   buildList(); buildSum(); board.render(posAt(ply)); show(ply);
   reviewOpen = { show };
   if (auto && !rec.ana) runAna();
+}
+
+// ===== PGN export / import =====
+const PGN_DEF = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+function pgnDate(ts) { const d = new Date(ts || Date.now()); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+function pgnNames(rec) {
+  if (rec.names) return rec.names;
+  if (rec.mode === 'pvp') return ['Белые', 'Чёрные'];
+  const opp = rec.bot ? rec.bot.name : 'Тренер';
+  return rec.my === 'b' ? [opp, S.name] : [S.name, opp];
+}
+function toPGN(rec) {
+  const nm = pgnNames(rec), tags = [['Event', rec.event || 'Chess Glass'], ['Site', 'Chess Glass'], ['Date', pgnDate(rec.ts)], ['Round', '-'], ['White', nm[0]], ['Black', nm[1]], ['Result', rec.result || '*']];
+  if (rec.bot && rec.mode !== 'pvp') tags.push([rec.my === 'b' ? 'WhiteElo' : 'BlackElo', String(rec.bot.elo)]);
+  if (rec.tc && rec.tc.label) tags.push(['TimeControl', String(rec.tc.label)]);
+  if (rec.start && rec.start !== PGN_DEF) { tags.push(['SetUp', '1'], ['FEN', rec.start]); }
+  let out = tags.map(([k, v]) => '[' + k + ' "' + String(v).replace(/"/g, "'") + '"]').join('\n') + '\n\n';
+  const blk = rec.start && rec.start.split(' ')[1] === 'b', fm = rec.start ? +rec.start.split(' ')[5] || 1 : 1;
+  let mt = '';
+  rec.sans.forEach((s, i) => {
+    const white = (i % 2 === 0) !== blk, n = fm + Math.floor((i + (blk ? 1 : 0)) / 2);
+    if (white) mt += n + '. '; else if (i === 0) mt += n + '... ';
+    mt += s + ' ';
+  });
+  mt += rec.result || '*';
+  // wrap
+  let line = '', res = '';
+  for (const w of mt.split(' ')) { if ((line + ' ' + w).length > 80) { res += line + '\n'; line = w; } else line = line ? line + ' ' + w : w; }
+  return out + res + line + '\n';
+}
+function parsePGN(text) {
+  const games = [];
+  text = text.replace(/\r/g, '');
+  const chunks = []; let cur = '', hasMoves = false;
+  for (const ln of text.split('\n')) {
+    if (/^\s*\[Event\s/.test(ln) && hasMoves) { chunks.push(cur); cur = ''; hasMoves = false; }
+    if (/\S/.test(ln) && !/^\s*\[.*\]\s*$/.test(ln)) hasMoves = true;
+    cur += ln + '\n';
+  }
+  if (/\S/.test(cur)) chunks.push(cur);
+  for (const ch of chunks) {
+    const tags = {}; ch.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, k, v) => { tags[k] = v; return ''; });
+    let mt = ch.replace(/^\s*\[.*\]\s*$/gm, ' ');
+    mt = mt.replace(/\{[^}]*\}/g, ' ').replace(/;[^\n]*/g, ' ');
+    let prev; do { prev = mt; mt = mt.replace(/\([^()]*\)/g, ' '); } while (mt !== prev);
+    mt = mt.replace(/\$\d+/g, ' ').replace(/\d+\.(\.\.)?/g, ' ').replace(/[!?]+/g, '');
+    const toks = mt.split(/\s+/).filter(Boolean);
+    const fen = tags.FEN && tags.SetUp !== '0' ? tags.FEN : PGN_DEF;
+    let g; try { g = new C.Game(fen); } catch (e) { continue; }
+    let result = tags.Result || '*', n = 0, bad = null;
+    for (const t of toks) {
+      if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)) { result = t; break; }
+      const m = C.parseSan(g.pos, t.replace(/[+#]/g, ''));
+      if (!m) { bad = t; break; }
+      g.play(m); n++;
+    }
+    if (!n) continue;
+    if (!/^(1-0|0-1|1\/2-1\/2)$/.test(result)) { const st = g.status(); result = st.over ? st.result : '*'; }
+    games.push({ tags, start: fen, moves: g.moves.map(C.uci), sans: g.sans.slice(), result, bad });
+  }
+  return games;
+}
+function pgnToRec(pg) {
+  const w = pg.tags.White || 'Белые', b = pg.tags.Black || 'Чёрные';
+  const outcome = pg.result === '1-0' ? 'w' : pg.result === '0-1' ? 'l' : 'd';
+  const rec = { id: Date.now() + Math.floor(Math.random() * 1000), ts: Date.now(), mode: 'pvp', imported: true, names: [w, b], event: pg.tags.Event, bot: null, my: 'w', tc: null, result: pg.result, reason: pg.result === '*' ? 'agreed' : 'mate', start: pg.start, moves: pg.moves, sans: pg.sans, outcome, delta: 0, cat: null, rated: false };
+  return rec;
+}
+function pgnDownload(name, text) {
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/x-chess-pgn' })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  } catch (e) { toast('Не удалось скачать, скопируй текст'); }
+}
+function pgnExportSheet(recs, title) {
+  const text = recs.map(toPGN).join('\n');
+  sheet((sh, close) => {
+    const ta = h('textarea', { readonly: true, style: { width: '100%', height: '170px', borderRadius: '12px', padding: '10px', fontFamily: 'monospace', fontSize: '.78rem', boxSizing: 'border-box', background: 'rgba(127,127,127,.12)', color: 'inherit', border: 0 } }); ta.value = text;
+    sh.append(h('h3', null, title || 'Экспорт PGN'), ta, h('div', { class: 'btns', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '10px' } },
+      h('button', { class: 'btn pri', onclick: () => { ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } try { navigator.clipboard && navigator.clipboard.writeText(text); ok = true; } catch (e) { } toast(ok ? 'Скопировано' : 'Выдели текст и скопируй'); } }, 'Копировать'),
+      h('button', { class: 'btn', onclick: () => pgnDownload(recs.length > 1 ? 'chess-glass-games.pgn' : 'game.pgn', text) }, 'Скачать .pgn')));
+  });
+}
+function pgnImportSheet() {
+  sheet((sh, close) => {
+    const ta = h('textarea', { placeholder: 'Вставь PGN сюда или выбери файл .pgn', style: { width: '100%', height: '170px', borderRadius: '12px', padding: '10px', fontFamily: 'monospace', fontSize: '.78rem', boxSizing: 'border-box', background: 'rgba(127,127,127,.12)', color: 'inherit', border: 0 } });
+    const msg = h('div', { class: 'mut', style: { fontSize: '.85rem', marginTop: '8px', minHeight: '1.2em' } });
+    const file = h('input', { type: 'file', accept: '.pgn,.txt,text/plain', style: { display: 'none' }, onchange: () => { const f = file.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { ta.value = String(r.result); msg.textContent = 'Файл загружен, нажми «Импортировать»'; }; r.readAsText(f); } });
+    sh.append(h('h3', null, 'Импорт PGN'), ta, file, msg, h('div', { class: 'btns', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '10px' } },
+      h('button', { class: 'btn', onclick: () => file.click() }, 'Выбрать файл'),
+      h('button', { class: 'btn pri', onclick: () => {
+        const gs = parsePGN(ta.value); if (!gs.length) { msg.textContent = 'Не удалось прочитать партию. Проверь текст PGN.'; return; }
+        const recs = gs.slice(0, 50).map(pgnToRec); recs.forEach((r, i) => { r.ts += -i; S.games.unshift(r); }); if (S.games.length > 200) S.games.length = 200; saveNow(); close(); if (window.App) App.refresh();
+        toast('Импортировано партий: ' + recs.length); if (recs.length === 1) setTimeout(() => showReview(recs[0]), 250);
+      } }, 'Импортировать')));
+  });
 }
 
 /* ===== part 3: app shell, tabs, setup, profile, settings, openings, puzzles, TV nav ===== */
@@ -2909,7 +3086,7 @@ const App = {
     w.append(h('h1', { class: 'ttl' }, 'Играть'));
     w.append(h('div', { class: 'rate' }, ...['rapid', 'blitz', 'bullet'].map(c => h('div', { class: 'glass' }, h('b', null, S.ratings[c]), h('span', null, CAT_NAME[c])))));
     if (S.live && S.live.moves && S.live.moves.length >= 2) {
-      const L = S.live, nm = L.mode === 'pvp' ? 'Вдвоём' : (L.mode === 'coach' ? 'Тренер' : L.bot.name);
+      const L = S.live, nm = L.mode === 'pvp' ? 'Вдвоём' : (L.mode === 'coach' ? COACH().name : L.bot.name);
       w.append(h('div', { class: 'glass', style: { padding: '14px', display: 'flex', gap: '12px', alignItems: 'center', margin: '0 0 14px' } }, L.mode === 'pvp' ? ico('two') : avatar(nm, L.bot.hue, 44), h('div', { class: 'grow', style: { flex: 1, minWidth: 0 } }, h('b', null, 'Незаконченная партия'), h('div', { class: 'mut', style: { fontSize: '.82rem' } }, nm + ' · ' + Math.ceil(L.moves.length / 2) + ' ход.')),
         h('button', { class: 'btn pri sm', onclick: () => this.resume() }, 'Продолжить')));
     }
@@ -2921,11 +3098,13 @@ const App = {
       card('coach', 'Тренер', 'Подсказки, разбор ходов, отмена', () => this.openSetup('coach')),
       card('book', 'Дебюты', 'Учи теорию и проверяй себя', () => openingsPage()),
       card('puzzle', 'Задачи', 'Мат, вилка, связка, лучший ход', () => puzzlesPage())));
+    w.append(h('h2', { class: 'sec' }, 'Тренировка'));
+    w.append(h('div', { class: 'grid' }, card('puzzle', 'Координаты', 'Быстро находи поля на доске', () => coordsPage()), card('book', 'PGN', 'Импорт и экспорт партий', () => pgnMenu())));
     w.append(h('h2', { class: 'sec' }, 'Мои партии'));
     if (!S.games.length) { w.append(h('div', { class: 'glass cen mut', style: { padding: '26px 16px' } }, 'Здесь появятся сыгранные партии.', h('br'), 'Результат виден сразу: + победа, − поражение, = ничья.')); return; }
     const list = h('div', { class: 'glass list' });
     S.games.slice(0, 40).forEach(g => {
-      const opp = g.mode === 'pvp' ? 'Вдвоём на одном телефоне' : ((g.mode === 'coach' ? 'Тренер' : g.bot.name) + ' (' + g.bot.elo + ')');
+      const opp = g.imported ? g.names[0] + ' — ' + g.names[1] : g.mode === 'pvp' ? 'Вдвоём на одном телефоне' : ((g.mode === 'coach' ? COACH().name : g.bot.name) + ' (' + g.bot.elo + ')');
       const reasons = { mate: 'Мат', stalemate: 'Пат', material: 'Ничья', fifty: 'Ничья', repetition: 'Ничья', resign: 'Сдача', agreed: 'Ничья', timeout: 'Время', 'timeout-draw': 'Время' };
       const sub = (g.tc ? tcLabel(g.tc) : 'Без времени') + ' · ' + Math.ceil(g.moves.length / 2) + ' ход. · ' + reasons[g.reason] + ' · ' + fmtDate(g.ts);
       list.append(h('button', { class: 'row', onclick: () => showReview(g) },
@@ -2962,6 +3141,10 @@ const App = {
         drawTiers(); drawBots(); sh.append(tierBox, h('div', { class: 'mt' }), botBox);
       }
       if (mode === 'coach') {
+        sh.append(h('h2', { class: 'sec', style: { margin: '14px 4px 8px' } }, 'Тренер'));
+        const crow = h('div', { class: 'coachpick' });
+        const cdr = () => { crow.innerHTML = ''; COACHES.forEach(c => crow.append(h('button', { class: 'cpick' + (COACH().id === c.id ? ' on' : ''), onclick: () => { S.coachId = c.id; save(); cdr(); } }, botFace(c.id, 46, false), h('b', null, c.name), h('span', null, c.tag.split(':')[0])))); };
+        cdr(); sh.append(crow);
         sh.append(h('h2', { class: 'sec', style: { margin: '14px 4px 8px' } }, 'Уровень тренера'));
         const row = h('div', { class: 'seg' });
         const dr = () => { row.innerHTML = ''; [['Новичок', 600], ['Любитель', 1000], ['Средний', 1400], ['Сильный', 1900]].forEach(([n, e]) => row.append(h('button', { class: 'pill' + (coachElo === e ? ' on' : ''), onclick: () => { coachElo = e; dr(); } }, n))); };
@@ -2985,7 +3168,7 @@ const App = {
       sh.append(h('button', { class: 'btn pri mt2', style: { width: '100%', fontSize: '1.05rem' }, onclick: () => {
         const tcv = tc ? TCS[tc.cat][tc.i] : null;
         Object.assign(L, { botId, color, coach: coachElo, cat: tc ? tc.cat : L.cat, tc: tc ? tc.i : L.tc, tcOn: !!tc }); save(); close();
-        const bot = mode === 'bot' ? botById(botId) : (mode === 'coach' ? { id: 'coach', name: 'Тренер', elo: coachElo, hue: 210, title: '' } : null);
+        const bot = mode === 'bot' ? botById(botId) : (mode === 'coach' ? { id: COACH().id, name: COACH().name, elo: coachElo, hue: 210, title: '' } : null);
         setTimeout(() => this.start({ mode, bot, color: mode === 'pvp' ? 'w' : color, tc: tcv }), 200);
       } }, 'Начать игру'));
     });
@@ -3186,6 +3369,29 @@ function puzzleSolve(ids, k, onDone) {
       if (solved) ctrl.append(h('button', { class: 'btn pri', onclick: () => { cur = (cur + 1) % ids.length; load(); } }, 'Дальше'));
     };
     const say = (t, good) => { msg.innerHTML = ''; msg.append(h('b', { style: { color: good === true ? 'var(--ok)' : good === false ? 'var(--bad)' : '' } }, t)); };
+    const PN = { 1: 'пешку', 2: 'коня', 3: 'слона', 4: 'ладью', 5: 'ферзя', 6: 'короля' }, PNN = { 1: 'пешкой', 2: 'конём', 3: 'слоном', 4: 'ладьёй', 5: 'ферзём', 6: 'королём' }, PVAL = { 1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 0 };
+    const explainBrill = async (m, mvPc, capPc) => {
+      try {
+        const to = (m >> 7) & 127, sq = 'abcdefgh'[to & 7] + (1 + (to >> 4));
+        const takers = pos.legal().filter(x => ((x >> 7) & 127) === to);
+        const r = await Eng.call('ana', { type: 'roots', start: pos.fen(), moves: [], depth: 3, ms: 1200 });
+        const top = r.roots[0]; const om = top ? C.parseUci(pos, top.u) : null; const osan = om ? C.san(pos, om) : '';
+        const lines = [];
+        const lost = PVAL[mvPc] - PVAL[capPc];
+        if (takers.length && lost > 0) lines.push('Ты отдаёшь ' + PN[mvPc] + ' (≈' + PVAL[mvPc] + ' оч.) — поле ' + sq + ' под боем, и соперник может её забрать. Бриллиантовый ход — это жертва, которая на самом деле сильнейшая.');
+        else if (takers.length) lines.push('Ход на ' + sq + ' выглядит рискованно: ' + PNN[mvPc] + ' можно взять. Но это жертва с расчётом.');
+        else lines.push('Ход выглядит странно и неочевидно, но он сильнее всех «естественных» ходов.');
+        if (top && top.s != null) {
+          const taking = om && ((om >> 7) & 127) === to;
+          const pawns = Math.abs(top.s / 100).toFixed(1);
+          if (top.s <= -150) lines.push((taking ? 'Если взять жертву (' + osan + ')' : 'Даже после лучшего ответа соперника (' + osan + ')') + ', ты остаёшься в большом плюсе: оценка позиции около +' + pawns + ' в твою пользу. Материал вернётся с процентами, а у соперника не будет хорошей защиты.');
+          else if (top.s <= -50) lines.push('После лучшей защиты (' + osan + ') ты сохраняешь заметный перевес: около +' + pawns + '.');
+          else lines.push('Лучший ответ соперника — ' + osan + ', но позиция остаётся сложной для него.');
+        }
+        lines.push('Бриллиант = ход, где ты жертвуешь материал, но позиция после этого не хуже, а часто выигрышная.');
+        msg.append(h('div', { class: 'brexp' }, ...lines.map(t => h('p', null, t))));
+      } catch (e) { }
+    };
     const ok = () => { solved = true; S.puzzles[ids[cur]] = 1; save(); say('Верно! Задача решена.', true); SFX.win(); if (!wrong) confetti(); drawCtrl(); };
     function onUser(m) {
       busy = true; const u = C.uci(m);
@@ -3199,11 +3405,12 @@ function puzzleSolve(ids, k, onDone) {
           else { const r = await Eng.call('ana', { type: 'roots', start: pos.fen(), moves: [], depth: 3, ms: 1500 }); const b = r.roots[0], me = r.roots.find(x => x.u === u); good = !!(me && me.s != null && me.s >= b.s - 50); }
         }
         if (!good) { wrong++; SFX.bad(); vib(40); say('Не то. Попробуй ещё раз.', false); pb.board.render(pos); busy = false; return; }
+        const mvPc = Math.abs(pos.b[m & 127]), capPc = Math.abs(pos.b[(m >> 7) & 127]);
         pos.make(m); pb.set(pos); pb.board.move(m, pos, true); pb.board.setLast(m); pb.board.setCheck(pos.inCheck() ? pos.ksq[pos.side > 0 ? 0 : 1] : -1);
         const legal = pos.legal();
         if (!legal.length || pz.theme !== 'm2' || mateLeft === 1) {
           if (pz.theme === 'm2' && mateLeft === 2 && legal.length) { }
-          SFX.move(); ok(); if (pz.theme === 'brill') pb.board.badge((m >> 7) & 127, '!!', 'c-brilliant'); if (!legal.length) { const bk = pos.ksq[pos.side > 0 ? 0 : 1]; pb.board.badge(bk, '#', 'mate'); } busy = false; return;
+          SFX.move(); ok(); if (pz.theme === 'brill') { pb.board.badge((m >> 7) & 127, '!!', 'c-brilliant'); explainBrill(m, mvPc, capPc); } if (!legal.length) { const bk = pos.ksq[pos.side > 0 ? 0 : 1]; pb.board.badge(bk, '#', 'mate'); } busy = false; return;
         }
         // m2: opponent replies with best defence
         SFX.move(); say('Хорошо! Соперник отвечает…');
@@ -3263,6 +3470,64 @@ addEventListener('pointerdown', () => document.documentElement.classList.remove(
 addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault());
 window.App = App;
+
+function pgnMenu() {
+  sheet((sh, close) => {
+    sh.append(h('h3', null, 'Партии в формате PGN'),
+      h('button', { class: 'btn pri', style: { width: '100%', marginTop: '8px' }, onclick: () => { close(); setTimeout(pgnImportSheet, 250); } }, 'Импортировать партию'),
+      h('button', { class: 'btn', style: { width: '100%', marginTop: '8px' }, onclick: () => { if (!S.games.length) { toast('Пока нет партий'); return; } close(); setTimeout(() => pgnExportSheet(S.games.slice(0, 50), 'Экспорт всех партий'), 250); } }, 'Экспортировать мои партии'),
+      h('div', { class: 'mut', style: { fontSize: '.8rem', marginTop: '10px' } }, 'Одну партию можно выгрузить кнопкой PGN в её отчёте.'));
+  });
+}
+// ---------- Координаты ----------
+function coordsPage() {
+  page('Координаты', (body, P) => {
+    const st = S.coords = S.coords || { best: { w: 0, b: 0 } };
+    let side = 'w', show = true, running = false, score = 0, left = 30, target = null, timer = null, wrongCnt = 0, hist = [];
+    const wrap = h('div', { class: 'wrap' }); body.append(wrap);
+    const files = 'abcdefgh', sqName = (f, r) => files[f] + (r + 1);
+    const grid = h('div', { class: 'cgrid' });
+    const top = h('div', { class: 'cinfo' });
+    const big = h('div', { class: 'cbig' }, '—');
+    const bar = h('div', { class: 'evbar' }, h('i', { style: { width: '100%', background: 'var(--ac)' } }));
+    const ctl = h('div', { class: 'seg', style: { marginTop: '8px' } });
+    const cells = {};
+    const buildGrid = () => {
+      grid.innerHTML = ''; Object.keys(cells).forEach(k => delete cells[k]);
+      for (let vr = 0; vr < 8; vr++) for (let vf = 0; vf < 8; vf++) {
+        const f = side === 'w' ? vf : 7 - vf, r = side === 'w' ? 7 - vr : vr;
+        const c = h('div', { class: 'cs ' + ((f + r) % 2 === 0 ? 'dk' : 'lt'), onclick: () => tap(f, r) });
+        if (show) { if (vf === 0) c.append(h('i', { class: 'cr' }, String(r + 1))); if (vr === 7) c.append(h('i', { class: 'cf' }, files[f])); }
+        cells[f + ',' + r] = c; grid.append(c);
+      }
+    };
+    const next = () => { let t; do { t = sqName(Math.floor(Math.random() * 8), Math.floor(Math.random() * 8)); } while (t === target); target = t; big.textContent = t; };
+    const flash = (f, r, ok) => { const c = cells[f + ',' + r]; c.classList.add(ok ? 'ok' : 'bad'); setTimeout(() => c.classList.remove('ok', 'bad'), 350); };
+    const tap = (f, r) => {
+      if (!running) return; SFXUnlock();
+      if (sqName(f, r) === target) { score++; SFX.move(); flash(f, r, true); next(); } else { SFX.bad && SFX.bad(); wrongCnt++; flash(f, r, false); const tf = files.indexOf(target[0]), tr = +target[1] - 1; flash(tf, tr, true); }
+      upd();
+    };
+    const upd = () => { top.innerHTML = ''; top.append(h('span', null, 'Счёт: ', h('b', null, String(score))), h('span', null, 'Рекорд: ', h('b', null, String(st.best[side]))), h('span', null, left + ' с')); bar.firstChild.style.width = (left / 30 * 100) + '%'; };
+    const stop = () => { running = false; clearInterval(timer); };
+    const finish = () => {
+      stop(); big.textContent = '—'; const nb = score > st.best[side]; if (nb) { st.best[side] = score; save(); }
+      SFX.win && SFX.win(); upd(); drawCtl();
+      sheet((sh, close) => sh.append(h('div', { class: 'cen' }, h('h2', null, score + ' ' + (score % 10 === 1 && score !== 11 ? 'поле' : 'полей')), h('div', { class: 'mut' }, nb ? 'Новый рекорд!' : 'Рекорд: ' + st.best[side] + ' · ошибок: ' + wrongCnt), h('button', { class: 'btn pri', style: { width: '100%', marginTop: '14px' }, onclick: () => { close(); start(); } }, 'Ещё раз'))));
+    };
+    const start = () => { score = 0; left = 30; wrongCnt = 0; running = true; next(); upd(); drawCtl(); clearInterval(timer); timer = setInterval(() => { left--; upd(); if (left <= 0) finish(); }, 1000); };
+    const drawCtl = () => {
+      ctl.innerHTML = '';
+      [['w', 'Белые'], ['b', 'Чёрные']].forEach(([k, n]) => ctl.append(h('button', { class: 'pill' + (side === k ? ' on' : ''), onclick: () => { if (running) return; side = k; buildGrid(); upd(); drawCtl(); } }, n)));
+      ctl.append(h('button', { class: 'pill' + (show ? ' on' : ''), onclick: () => { if (running) return; show = !show; buildGrid(); drawCtl(); } }, 'Подписи'));
+    };
+    const go = h('button', { class: 'btn pri', style: { width: '100%', marginTop: '10px' }, onclick: () => { if (running) { stop(); big.textContent = '—'; } else start(); go.textContent = running ? 'Стоп' : 'Старт'; } }, 'Старт');
+    const go2 = () => { go.textContent = running ? 'Стоп' : 'Старт'; };
+    const chkId = setInterval(() => { if (!document.body.contains(grid)) { clearInterval(timer); clearInterval(chkId); } go2(); }, 400);
+    wrap.append(top, bar, big, grid, ctl, go, h('div', { class: 'mut', style: { fontSize: '.8rem', marginTop: '10px', textAlign: 'center' } }, 'За 30 секунд нажимай на поле, которое назвали. Без подписей на доске — сложнее.'));
+    buildGrid(); upd(); drawCtl();
+  }, { onClose: () => { } });
+}
 
 App.init();
 </script>
